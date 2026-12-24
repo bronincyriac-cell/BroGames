@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Who’s in the box? – free kids game | Bro Games</title>
+<meta name="description" content="Two-player memory and luck game for kids: open a box and find your own name.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/box.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Who’s in the box? – free kids game | Bro Games"><meta property="og:description" content="Two-player memory and luck game for kids: open a box and find your own name."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/box.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1747;--sun:#ffd02e;--sun2:#ffdc5c;--c:#d81e5b;--r:#1f55d6;--box:#7b3fc9;--box2:#6530ab}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;background:repeating-conic-gradient(from 0deg at 50% 62%,var(--sun) 0 10deg,var(--sun2) 10deg 20deg)}
+h1,h2,.big,.say,.nm,.num{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:14px}
+.C{--p:var(--c)}.R{--p:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="face"><circle cx="60" cy="60" r="51"/></clipPath></defs>
+<symbol id="C" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#d81e5b"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZTFlYSIvPjxwYXRoIGQ9Ik0yMiA1OCAxOCAxNCA1MCAzMlpNOTggNThsNC00NC0zMiAxOFoiIGZpbGw9IiNmMjhhMmUiLz48cGF0aCBkPSJNMjcgNDJsLTMtMTggMTUgOVpNOTMgNDJsMy0xOC0xNSA5WiIgZmlsbD0iI2ZmYzdjZiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjcwIiByeD0iNDYiIHJ5PSI0MSIgZmlsbD0iI2YyOGEyZSIvPjxwYXRoIGQ9Ik02MCAzMHYxN000NyAzMmwzIDEzTTczIDMybC0zIDEzIiBzdHJva2U9IiNiOTVhMTAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iODciIHJ4PSIyMyIgcnk9IjE3IiBmaWxsPSIjZmZmM2UwIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI2NiIgcj0iOCIgZmlsbD0iIzJiMTc0NyIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNjYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSI2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik01NCA3OGgxMmwtNiA3WiIgZmlsbD0iI2Q4MWU1YiIvPjxwYXRoIGQ9Ik02MCA4NXEtMSA4LTEwIDZNNjAgODVxMSA4IDEwIDZNMzAgODIgMTAgNzhNMzAgODlsLTE5IDRNOTAgODJsMjAtNE05MCA4OWwxOSA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjE3NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTg2IDMwIDcwIDE5djIyWk04NiAzMGwxNy0xMXYyMloiIGZpbGw9IiNkODFlNWIiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmY3YmE1Ii8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+<symbol id="R" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#1f55d6"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2RiZTdmZiIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMxKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKDggNzggMzEpIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzIiIHJ4PSI1IiByeT0iMjAiIGZpbGw9IiNmZmI5Y2IiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMyKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMyIiByeD0iNSIgcnk9IjIwIiBmaWxsPSIjZmZiOWNiIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDc4IDMyKSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iNDEiIHJ5PSIzNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkwIiByPSI4IiBmaWxsPSIjZmZkMGRjIi8+PGNpcmNsZSBjeD0iODkiIGN5PSI5MCIgcj0iOCIgZmlsbD0iI2ZmZDBkYyIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNzYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI3NyIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjMmIxNzQ3Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSI3MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzMiIHI9IjMiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI4NiIgcng9IjUiIHJ5PSI0IiBmaWxsPSIjZmY3YmE1Ii8+PHBhdGggZD0iTTYwIDkwcS0xIDctOSA1TTYwIDkwcTEgNyA5IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTUgOThoMTB2OUg1NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYwIDUwIDQzIDM5djIyWk02MCA1MGwxNy0xMXYyMloiIGZpbGw9IiMxZjU1ZDYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjOGZiMWZmIi8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 1.5 3.2 6.8 7.3 1-5.3 5.2 1.3 7.4L12 18.3l-6.5 3.6 1.3-7.4L1.500 9.300l7.300-1Z" fill="currentColor"/></symbol>
+</svg>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px 0;width:100%;max-width:1240px;margin:auto auto 0}
+h1{font-size:clamp(24px,3.4vw,42px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.tools button{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+main{width:100%;max-width:1240px;margin:0 auto auto;padding:14px 24px 24px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,200px);gap:22px;align-items:center}
+.pl{background:#fff;border:4px solid var(--p);border-radius:26px;padding:12px;text-align:center;transition:.3s}
+.pl svg.face{width:min(100%,140px);aspect-ratio:1;display:block;margin:auto}
+.pl .nm{font-size:30px;color:var(--p)}
+.pl .big{font-size:76px}
+.pl.on{background:var(--p);color:#fff;transform:scale(1.06);box-shadow:0 10px 0 var(--ink)}
+.pl.on .nm{color:#fff}.pl.on .face{animation:hop .7s infinite alternate ease-in-out}
+@keyframes hop{to{transform:translateY(-9px)}}
+.pips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}
+.pips i{width:24px;height:24px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1}
+.pips i.hit{border:0;color:#f5a800}.pl.on .pips i.hit{color:var(--sun)}
+.pips svg{width:25px;height:25px}
+</style>
+<header><h1>Who's in the box?</h1><div class="tools"><button id="mus" aria-pressed="true">Music on</button><button id="snd" aria-pressed="true">Sound on</button><button id="again">New game</button></div></header>
+<main>
+<section class="pl C" id="pC" aria-label="Cat"><svg class="face" aria-hidden="true"><use href="#C"/></svg><div><div class="nm">Cat</div><div class="big" id="sC">0</div><div class="pips" id="hC"></div></div></section>
+
+<style>
+.mid{display:grid;gap:42px}
+.say{justify-self:center;text-align:center;background:var(--p,var(--ink));color:#fff;font-size:clamp(20px,2.5vw,32px);padding:13px 28px;border-radius:99px;min-height:58px;transition:background .2s}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 16px}
+.box{position:relative;aspect-ratio:1/1.16;border:0;background:none;padding:0;transition:transform .38s cubic-bezier(.5,0,.3,1.2)}
+.box span{position:absolute;display:block}
+.base{inset:46% 5% 0;background:linear-gradient(90deg,var(--box) 0 41%,#fff 41% 59%,var(--box2) 59%);border-radius:5px 5px 14px 14px;z-index:2}
+.num{z-index:3;left:50%;top:73%;transform:translate(-50%,-50%);width:46%;aspect-ratio:1;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid!important;place-items:center;font-size:clamp(15px,2.2vw,30px)}
+.lid{inset:31% 0 52%;background:linear-gradient(90deg,var(--box2) 0 41%,#fff 41% 59%,var(--ink) 59% 59.01%,var(--box) 59.01%);border-radius:8px;z-index:4;transition:.4s}
+.lid::before,.lid::after{content:"";position:absolute;bottom:96%;width:27%;aspect-ratio:1.25;border:clamp(4px,.7vw,9px) solid #fff}
+.lid::before{right:50%;border-radius:60% 60% 0 60%}.lid::after{left:50%;border-radius:60% 60% 60% 0}
+.pop{inset:0 12% auto;z-index:1;transform:translateY(75%) scale(.6);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.pop svg{display:block;width:100%;aspect-ratio:1}
+.live .box:hover:not(:disabled){transform:translateY(-8px) rotate(-2deg)}
+.box:disabled{cursor:default}
+.open .lid{transform:translateY(-190%) rotate(-24deg);opacity:0}
+.open .pop{transform:translateY(-26%);opacity:1}
+.open .num{width:100%;aspect-ratio:auto;border-radius:10px;border:0;background:var(--p);color:#fff;padding:.28em 0;font-size:clamp(13px,1.9vw,25px)}
+.pick{z-index:5}.pick.open{transform:scale(1.13)}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;padding-inline:16px;gap:16px}.mid{grid-column:1/-1;grid-row:2}.pl{display:flex;align-items:center;gap:8px;justify-content:center}.pl svg.face{width:36%;margin:0}.pl .big{font-size:44px}.pl .nm{font-size:22px}.pl.on{transform:none}.pips i,.pips svg{width:17px;height:17px;font-size:11px}.pips i{border-width:2px}header{padding-inline:16px}.grid{gap:24px 8px}}
+@media(max-width:560px){header{flex-wrap:wrap}.tools{flex:0 1 auto}.pl svg.face{display:none}}
+</style>
+<div class="mid"><div class="say" id="say" role="status">Find your own name!</div><div class="grid" id="grid"></div></div>
+<section class="pl R" id="pR" aria-label="Bunny"><svg class="face" aria-hidden="true"><use href="#R"/></svg><div><div class="nm">Bunny</div><div class="big" id="sR">0</div><div class="pips" id="hR"></div></div></section>
+</main>
+
+<style>
+.over{position:fixed;inset:0;background:#2b1747d9;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{position:relative;background:#fff;border-radius:32px;padding:26px 34px 30px;text-align:center;max-width:540px;width:100%;border:6px solid var(--p,var(--box))}
+.card h2{font-size:clamp(32px,5vw,50px);color:var(--p,var(--ink))}
+.card p{margin:12px auto;max-width:40ch}
+.duo{display:flex;justify-content:center;gap:14px}.duo svg{width:130px;height:130px}.duo.one svg{width:190px;height:190px;animation:hop .5s infinite alternate ease-in-out}
+.go{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-size:28px;min-height:64px;padding:8px 38px;border:0;border-radius:20px;background:var(--p,var(--box));color:#fff;box-shadow:0 7px 0 var(--ink);margin-top:8px}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+</style>
+<div class="over" id="over"><div class="card" id="card"><div class="duo" id="duo"><svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg></div><h2 id="ttl">Who's in the box?</h2><p id="txt">10 boxes hide 5 Cats and 5 Bunnys. Take turns to open one. Find your own name to win 1 point. The closed boxes shuffle after every turn. The first to find all 5 wins.</p><button class="go" id="go">Start</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), N={C:'Cat',R:'Bunny'}, GOAL=5, other=p=>p==='C'?'R':'C';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let S=null, boxes=[], live=false, run=0, sound=true, ac;
+
+const tone=(list,type='triangle')=>{ if(!sound)return; try{
+  ac??=new AudioContext(); ac.resume();
+  list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+}catch{} };
+
+// Background music: a cheerful tune made in the browser. Each step is half a beat; numbers are MIDI notes, 0 is a rest.
+const TUNE=[72,0,76,79,0,76,79,0, 81,0,79,76,0,74,72,0, 74,0,77,81,0,77,74,0, 79,79,0,77,76,0,74,0,
+            72,0,76,79,0,84,83,0, 81,0,84,81,0,79,76,0, 77,0,76,74,0,76,77,0, 79,0,74,76,72,0,0,0];
+const BASS=[48,45,50,43,48,45,41,48], STEP=.2;
+let music=true, vol, beat=0, next=0, timer;
+const note=(m,t,len,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+len)};
+const tick=()=>{ if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.6){const b=BASS[beat>>3],s=beat%8;
+    if(TUNE[beat])note(TUNE[beat],next,.34,.5,'triangle');
+    if(s%4===0)note(b+(s?7:0),next,.5,.55,'sine');
+    if(s%4===2){note(b+16-(b===45||b===50?1:0),next,.16,.16,'triangle');note(b+19,next,.16,.16,'triangle')}
+    next+=STEP;beat=(beat+1)%TUNE.length}};
+const playMusic=()=>{ if(!music||timer||document.hidden)return; try{
+  ac??=new AudioContext(); ac.resume(); if(!vol){vol=ac.createGain();vol.connect(ac.destination)}
+  vol.gain.cancelScheduledValues(0);vol.gain.value=.11;next=0;tick();timer=setInterval(tick,200)}catch{} };
+const stopMusic=()=>{clearInterval(timer);timer=0;if(vol)vol.gain.value=0};
+
+// Spoken calls, using the computer's own voice. The music goes quieter while it talks.
+let talk;
+const duck=on=>{if(vol&&timer)vol.gain.value=on?.03:.11};
+const hush=()=>{try{speechSynthesis.cancel()}catch{} duck(false)};
+const speak=t=>{ if(!sound||!window.speechSynthesis)return; try{
+  speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(t), v=speechSynthesis.getVoices();
+  const pick=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)); if(pick)u.voice=pick;
+  u.lang=pick?.lang||'en-IN'; u.rate=1; u.pitch=1.2;
+  u.onstart=()=>talk===u&&duck(true); u.onend=u.onerror=()=>talk===u&&duck(false);
+  speechSynthesis.speak(u)}catch{} };
+try{speechSynthesis.getVoices()}catch{}
+
+// Five boxes for each player, in random order. Called at the start of each game.
+const deal=()=>{boxes=[...'CCCCCRRRRR'];for(let i=9;i>0;i--){const j=Math.floor(Math.random()*(i+1));[boxes[i],boxes[j]]=[boxes[j],boxes[i]]}};
+
+$('grid').innerHTML=Array.from({length:10},(_,i)=>`<button class="box" data-i="${i}" disabled aria-label="Box ${i+1}"><span class="pop"><svg aria-hidden="true"><use/></svg></span><span class="base"></span><span class="num">${i+1}</span><span class="lid"></span></button>`).join('');
+const els=[...$('grid').children];
+
+const setLive=on=>{live=on;$('grid').classList.toggle('live',on);els.forEach((b,i)=>b.disabled=!on||S.found.includes(i))};
+const say=(t,p)=>{$('say').textContent=t;$('say').className='say '+(p||'')};
+const light=p=>['C','R'].forEach(k=>$('p'+k).classList.toggle('on',k===p));
+const score=p=>S.found.filter(i=>boxes[i]===p).length;
+const draw=()=>['C','R'].forEach(p=>{
+  $('s'+p).textContent=score(p);
+  $('h'+p).innerHTML=Array.from({length:GOAL},(_,i)=>i<score(p)?'<i class="hit"><svg><use href="#star"/></svg></i>':'<i></i>').join('');
+});
+const open=i=>{const b=els[i],p=boxes[i];b.classList.add('open',p);b.querySelector('use').setAttribute('href','#'+p);b.querySelector('.num').textContent=N[p];b.setAttribute('aria-label',`Box ${i+1}: ${N[p]}`)};
+const shut=i=>{const b=els[i];b.classList.remove('open','pick','C','R');b.querySelector('.num').textContent=i+1;b.setAttribute('aria-label','Box '+(i+1))};
+
+// mix only the boxes that are still closed; won boxes stay where they are
+const mix=()=>{const c=boxes.map((_,i)=>i).filter(i=>!S.found.includes(i));
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),a=c[i],b=c[j];[boxes[a],boxes[b]]=[boxes[b],boxes[a]]}};
+async function shuffle(){
+  const shutBoxes=els.filter((_,i)=>!S.found.includes(i));
+  const g=$('grid').getBoundingClientRect();
+  shutBoxes.forEach(b=>b.style.transform=`translate(${g.width/2-b.offsetLeft+$('grid').offsetLeft-b.offsetWidth/2}px,${g.height/2-b.offsetTop+$('grid').offsetTop-b.offsetHeight/2}px) rotate(${Math.random()*40-20}deg)`);
+  tone([[300,0,.08],[360,.1,.08],[420,.2,.08]]);
+  await wait(430); mix(); els.forEach(b=>b.style.transform=''); await wait(400);
+}
+function ask(){
+  light(S.turn);
+  say(`${N[S.turn]}'s turn! Pick a box`,S.turn); speak(`${N[S.turn]}'s turn!`);
+  setLive(true);
+}
+async function start(){
+  const id=++run; S={turn:null,found:[]};
+  $('over').hidden=true; document.querySelectorAll('.conf').forEach(e=>e.remove());
+  setLive(false); deal(); els.forEach((_,i)=>shut(i)); draw(); light(null); playMusic();
+  say('Mixing the boxes!'); await wait(350); if(id!==run)return;
+  await shuffle(); if(id!==run)return;
+  say('Who goes first?'); speak('Who goes first?');
+  const first=Math.random()<.5?'C':'R'; let p=first;
+  // an even number of hops, so the light lands on the player drawn above
+  for(let k=0;k<=12;k++){light(p);tone([[p==='C'?520:640,0,.07]]);await wait(90+k*k*2);if(id!==run)return;if(k<12)p=other(p)}
+  S.turn=first; say(`${N[first]} goes first!`,first); speak(`${N[first]} goes first!`); tone([[523,0,.15],[784,.15,.3]]);
+  await wait(1900); if(id===run)ask();
+}
+async function pick(i){
+  if(!live||S.found.includes(i))return; const id=run,p=S.turn,hit=boxes[i]===p; setLive(false);
+  els[i].classList.add('pick'); open(i);
+  if(hit)S.found.push(i); S.turn=other(p); draw();
+  if(hit){say(`Yes! 1 point for ${N[p]}!`,p);speak(`Yes! One point for ${N[p]}!`);tone([[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.35]])}
+  else{say(`That's ${N[boxes[i]]}'s box! No point`,p);speak(`Oh no! That's ${N[boxes[i]]}'s box!`);tone([[300,0,.2],[220,.2,.35]],'sine')}
+  await wait(1800); if(id!==run)return;
+  if(score(p)===GOAL)return finish(p);
+  if(hit)els[i].classList.remove('pick'); else shut(i);
+  say('Shuffle, shuffle!'); await wait(400); if(id!==run)return;
+  await shuffle(); if(id!==run)return;
+  ask();
+}
+function finish(w){
+  const l=other(w);
+  light(w); say(`${N[w]} won!`,w); speak(`${N[w]} won! Well played, ${N[l]}!`);
+  $('card').className='card '+w; $('duo').className='duo one';
+  $('duo').innerHTML=`<svg aria-hidden="true"><use href="#${w}"/></svg>`;
+  $('ttl').textContent=`${N[w]} won!`;
+  $('txt').textContent=`${N[w]} ${score(w)}, ${N[l]} ${score(l)}. Well played, both of you!`;
+  $('go').textContent='Play again'; $('over').hidden=false; $('go').focus();
+  tone([[523,0,.18],[523,.18,.12],[659,.32,.16],[784,.48,.16],[1047,.66,.6]]);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd02e','#d81e5b','#1f55d6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),5200)}
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.box');if(b)pick(+b.dataset.i)});
+addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick((+e.key+9)%10)});
+$('go').addEventListener('click',start); $('again').addEventListener('click',start);
+$('mus').addEventListener('click',()=>{music=!music;$('mus').textContent=music?'Music on':'Music off';$('mus').setAttribute('aria-pressed',music);music?playMusic():stopMusic()});
+document.addEventListener('visibilitychange',()=>document.hidden?(hush(),stopMusic()):S.turn&&playMusic());
+$('snd').addEventListener('click',()=>{sound=!sound;if(!sound)hush();$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+deal(); S={turn:null,found:[]}; draw();
+const boot=d=>{if(!d?.turn||!d.boxes)return;
+  boxes=d.boxes;S={turn:d.turn,found:d.found};S.found.forEach(open);draw();$('over').hidden=true;
+  const w=['C','R'].find(p=>score(p)===GOAL);w?finish(w):ask()};
+const hot=window.claude?.hot; hot?.snapshot?.(()=>({...S,boxes}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>

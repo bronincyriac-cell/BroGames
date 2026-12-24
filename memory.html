@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Memory match – free kids game | Bro Games</title>
+<meta name="description" content="Two-player memory card game for kids: turn over two cards and find the matching pairs.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/memory.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Memory match – free kids game | Bro Games"><meta property="og:description" content="Two-player memory card game for kids: turn over two cards and find the matching pairs."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/memory.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1e0b;--bg:#ff9a3c;--c:#d81e5b;--r:#1f55d6;--sun:#ffd02e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;background:var(--bg) radial-gradient(#ffb15f 3px,#0000 3.5px) 0 0/34px 34px}
+h1,h2,.big,.say,.nm{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.C{--p:var(--c)}.R{--p:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 24px 0;width:100%;max-width:1240px;margin:auto auto 0}
+h1{font-size:clamp(24px,3vw,38px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+main{width:100%;max-width:1240px;margin:0 auto auto;padding:10px 24px 18px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,190px);gap:22px;align-items:center}
+.pl{background:#fff;border:4px solid var(--p);border-radius:26px;padding:14px;text-align:center;transition:.3s}
+.pl>svg{width:min(100%,120px);aspect-ratio:1;display:block;margin:auto}
+.pl .nm{font-size:30px;color:var(--p)}.pl .big{font-size:66px}
+.pl.on{background:var(--p);color:#fff;box-shadow:0 10px 0 var(--ink);transform:scale(1.05)}.pl.on .nm{color:#fff}
+.pl.on>svg{animation:hop .7s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-8px)}}
+.mid{display:grid;gap:12px;justify-items:center}
+.say{text-align:center;background:var(--p,var(--ink));color:#fff;font-size:clamp(20px,2.3vw,30px);padding:12px 28px;border-radius:99px;transition:background .2s}
+.grid{display:grid;gap:12px;width:100%;max-width:calc((100vh - 220px)*var(--a));}
+.cd{aspect-ratio:3/3.6;border:0;padding:0;background:none;perspective:700px}
+.cd .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.cd.up .in,.cd.got .in{transform:rotateY(180deg)}
+.cd .f,.cd .b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.cd .b{background:#7b3fc9 repeating-linear-gradient(45deg,#8f55dd 0 10px,#7b3fc9 10px 20px)}
+.cd .b::after{content:"?";font:400 clamp(26px,3.5vw,46px) "Lilita One",sans-serif;color:#fff}
+.cd .f{background:#fff;transform:rotateY(180deg)}.cd .f svg{width:78%;height:78%}
+.cd.got .f{border-color:var(--o);background:color-mix(in srgb,var(--o) 14%,#fff)}
+.cd:not(.up):not(.got):hover .in{transform:translateY(-5px)}
+.cd:disabled{cursor:default}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;padding-inline:14px;gap:14px}.mid{grid-column:1/-1;grid-row:2}.grid{max-width:none;gap:8px}.pl{display:flex;align-items:center;justify-content:center;gap:10px}.pl>svg{width:56px;margin:0}.pl .nm{font-size:22px}.pl .big{font-size:40px}.pl.on{transform:none}header{padding-inline:14px}}
+.over{position:fixed;inset:0;background:#3a1e0bd9;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:32px;padding:24px 34px 28px;text-align:center;max-width:560px;width:100%;border:6px solid var(--p,var(--sun))}
+.card h2{font-size:clamp(32px,5vw,50px);color:var(--p,var(--ink))}.card p{margin:10px auto;max-width:42ch}
+.duo{display:flex;justify-content:center;gap:16px}.duo svg{width:120px;height:120px}.duo.one svg{width:180px;height:180px;animation:hop .5s infinite alternate ease-in-out}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px;align-items:center}
+.opt button{min-height:46px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-size:28px;min-height:64px;padding:8px 38px;border:0;border-radius:20px;background:var(--p,#7b3fc9);color:#fff;box-shadow:0 7px 0 var(--ink)}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="face"><circle cx="60" cy="60" r="51"/></clipPath></defs>
+<symbol id="C" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#d81e5b"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZTFlYSIvPjxwYXRoIGQ9Ik0yMiA1OCAxOCAxNCA1MCAzMlpNOTggNThsNC00NC0zMiAxOFoiIGZpbGw9IiNmMjhhMmUiLz48cGF0aCBkPSJNMjcgNDJsLTMtMTggMTUgOVpNOTMgNDJsMy0xOC0xNSA5WiIgZmlsbD0iI2ZmYzdjZiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjcwIiByeD0iNDYiIHJ5PSI0MSIgZmlsbD0iI2YyOGEyZSIvPjxwYXRoIGQ9Ik02MCAzMHYxN000NyAzMmwzIDEzTTczIDMybC0zIDEzIiBzdHJva2U9IiNiOTVhMTAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iODciIHJ4PSIyMyIgcnk9IjE3IiBmaWxsPSIjZmZmM2UwIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI2NiIgcj0iOCIgZmlsbD0iIzJiMTc0NyIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNjYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSI2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik01NCA3OGgxMmwtNiA3WiIgZmlsbD0iI2Q4MWU1YiIvPjxwYXRoIGQ9Ik02MCA4NXEtMSA4LTEwIDZNNjAgODVxMSA4IDEwIDZNMzAgODIgMTAgNzhNMzAgODlsLTE5IDRNOTAgODJsMjAtNE05MCA4OWwxOSA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjE3NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTg2IDMwIDcwIDE5djIyWk04NiAzMGwxNy0xMXYyMloiIGZpbGw9IiNkODFlNWIiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmY3YmE1Ii8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+
+<symbol id="R" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#1f55d6"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2RiZTdmZiIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMxKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKDggNzggMzEpIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzIiIHJ4PSI1IiByeT0iMjAiIGZpbGw9IiNmZmI5Y2IiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMyKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMyIiByeD0iNSIgcnk9IjIwIiBmaWxsPSIjZmZiOWNiIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDc4IDMyKSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iNDEiIHJ5PSIzNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkwIiByPSI4IiBmaWxsPSIjZmZkMGRjIi8+PGNpcmNsZSBjeD0iODkiIGN5PSI5MCIgcj0iOCIgZmlsbD0iI2ZmZDBkYyIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNzYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI3NyIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjMmIxNzQ3Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSI3MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzMiIHI9IjMiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI4NiIgcng9IjUiIHJ5PSI0IiBmaWxsPSIjZmY3YmE1Ii8+PHBhdGggZD0iTTYwIDkwcS0xIDctOSA1TTYwIDkwcTEgNyA5IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTUgOThoMTB2OUg1NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYwIDUwIDQzIDM5djIyWk02MCA1MGwxNy0xMXYyMloiIGZpbGw9IiMxZjU1ZDYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjOGZiMWZmIi8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+</svg>
+<header><h1>Memory match</h1><div class="tools"><button id="mus" aria-pressed="true">Music on</button><button id="snd" aria-pressed="true">Sound on</button><button id="again">New game</button></div></header>
+<main>
+<section class="pl C" id="pC" aria-label="Cat"><svg aria-hidden="true"><use href="#C"/></svg><div><div class="nm">Cat</div><div class="big" id="sC">0</div><div>Games won: <span id="wC">0</span></div></div></section>
+<div class="mid"><div class="say" id="say" role="status">Find the matching pictures!</div><div class="grid" id="grid"></div></div>
+<section class="pl R" id="pR" aria-label="Bunny"><svg aria-hidden="true"><use href="#R"/></svg><div><div class="nm">Bunny</div><div class="big" id="sR">0</div><div>Games won: <span id="wR">0</span></div></div></section>
+</main>
+<div class="over" id="over"><div class="card" id="card"><div class="duo" id="duo"><svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg></div><h2 id="ttl">Bunny vs Cat</h2><p id="txt">Take turns to turn over two cards. If the pictures match, you keep them and go again. If not, they turn back over, so remember where they are! Most pairs wins.</p>
+<div class="opt" id="size"><span>Cards:</span><button data-v="12" aria-pressed="true">12</button><button data-v="16">16</button><button data-v="20">20</button></div>
+<div class="opt" id="peek"><span>Peek at the start:</span><button data-v="0" aria-pressed="true">No</button><button data-v="3">3 seconds</button></div>
+<button class="go" id="go">Start</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), N={C:'Cat',R:'Bunny'}, COL={C:'#d81e5b',R:'#1f55d6'}, other=p=>p==='C'?'R':'C';
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={turn:null,deck:[],got:{},wins:{C:0,R:0}}, size=12, peek=0, open=[], busy=true, run=0, sound=true, ac;
+
+const tone=(list,type='triangle')=>{ if(!sound)return; try{
+  ac??=new AudioContext(); ac.resume();
+  list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+}catch{} };
+
+// Background music: a cheerful tune made in the browser. Each step is half a beat; numbers are MIDI notes, 0 is a rest.
+const TUNE=[67,0,64,0,65,67,0,0, 69,0,67,65,64,0,62,0, 64,0,60,0,62,64,0,0, 65,0,64,62,60,0,0,0,
+            67,0,72,0,71,69,67,0, 69,0,65,0,67,64,62,0, 64,65,67,0,62,0,64,0, 60,0,0,0,67,0,60,0];
+const BASS=[48,41,48,43,48,41,43,48], STEP=.2;
+let music=true, vol, beat=0, next=0, timer;
+const note=(m,t,len,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+len)};
+const tick=()=>{ if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.6){const b=BASS[beat>>3],s=beat%8;
+    if(TUNE[beat])note(TUNE[beat],next,.34,.5,'triangle');
+    if(s%4===0)note(b+(s?7:0),next,.5,.55,'sine');
+    if(s%4===2){note(b+16-0,next,.16,.16,'triangle');note(b+19,next,.16,.16,'triangle')}
+    next+=STEP;beat=(beat+1)%TUNE.length}};
+const playMusic=()=>{ if(!music||timer||document.hidden)return; try{
+  ac??=new AudioContext(); ac.resume(); if(!vol){vol=ac.createGain();vol.connect(ac.destination)}
+  vol.gain.cancelScheduledValues(0);vol.gain.value=.08;next=0;tick();timer=setInterval(tick,200)}catch{} };
+const stopMusic=()=>{clearInterval(timer);timer=0;if(vol)vol.gain.value=0};
+
+// Spoken calls, using the computer's own voice. The music goes quieter while it talks.
+let talk;
+const duck=on=>{if(vol&&timer)vol.gain.value=on?.02:.08};
+const hush=()=>{try{speechSynthesis.cancel()}catch{} duck(false)};
+const speak=t=>{ if(!sound||!window.speechSynthesis)return; try{
+  speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(t), v=speechSynthesis.getVoices();
+  const pick=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)); if(pick)u.voice=pick;
+  u.lang=pick?.lang||'en-IN'; u.rate=1; u.pitch=1.2;
+  u.onstart=()=>talk===u&&duck(true); u.onend=u.onerror=()=>talk===u&&duck(false);
+  speechSynthesis.speak(u)}catch{} };
+try{speechSynthesis.getVoices()}catch{}
+
+
+
+const PICS={
+ apple:'<circle cx="50" cy="58" r="34" fill="#e5262b"/><path d="M50 26q2-14 12-18" stroke="#6b3d16" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M54 24q18-12 26 2-16 8-26-2" fill="#2fae3a"/><ellipse cx="37" cy="46" rx="7" ry="10" fill="#fff" opacity=".5"/>',
+ duck:'<ellipse cx="46" cy="66" rx="36" ry="22" fill="#ffd21f"/><circle cx="66" cy="38" r="17" fill="#ffd21f"/><path d="M80 38l16 4-16 6Z" fill="#ff8a1f"/><circle cx="70" cy="34" r="4" fill="#3a1e0b"/><path d="M30 60q12 12 30 2" stroke="#e8b800" stroke-width="5" fill="none"/>',
+ balloon:'<path d="M50 70q-6 14 2 26" stroke="#3a1e0b" stroke-width="3" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="33" fill="#1f6fe0"/><path d="M45 70h10l-5 7Z" fill="#1f6fe0"/><ellipse cx="40" cy="26" rx="6" ry="10" fill="#fff" opacity=".5"/>',
+ fish:'<path d="M14 50q30-34 62 0-32 34-62 0Z" fill="#ff8a1f"/><path d="M74 50l20-18v36Z" fill="#ff8a1f"/><circle cx="32" cy="45" r="5" fill="#3a1e0b"/>',
+ star:'<path d="m50 6 13 28 30 4-22 21 6 31-27-15-27 15 6-31L7 38l30-4Z" fill="#ffd21f" stroke="#f0a800" stroke-width="4" stroke-linejoin="round"/>',
+ heart:'<path d="M50 88S10 62 10 36a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 26-40 52-40 52Z" fill="#ff5d8f"/>',
+ sun:'<g stroke="#ff8a1f" stroke-width="7" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M50 50m0-30v-12" transform="rotate(${a} 50 50)"/>`).join('')+'</g><circle cx="50" cy="50" r="22" fill="#ffd21f"/>',
+ flower:'<path d="M50 60v34" stroke="#2fae3a" stroke-width="6"/>'+[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="24" rx="12" ry="18" fill="#c55be0" transform="rotate(${a} 50 44)"/>`).join('')+'<circle cx="50" cy="44" r="11" fill="#ffd21f"/>',
+ house:'<path d="M18 48h64v42H18Z" fill="#ffcf9e"/><path d="M10 50 50 14l40 36Z" fill="#e5262b"/><path d="M42 66h16v24H42Z" fill="#8a4b1f"/><path d="M24 58h12v12H24ZM64 58h12v12H64Z" fill="#6cc7ff"/>',
+ car:'<path d="M10 62q0-12 12-14l12-16h30l14 16q12 2 12 14v8H10Z" fill="#2fae3a"/><path d="M38 36h10v12H32ZM54 36h8l10 12H54Z" fill="#cdeeff"/><circle cx="30" cy="72" r="10" fill="#3a1e0b"/><circle cx="72" cy="72" r="10" fill="#3a1e0b"/>'};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${PICS[k]}</svg>`;
+const say=(t,p)=>{$('say').textContent=t;$('say').className='say '+(p||'')};
+const light=p=>['C','R'].forEach(k=>$('p'+k).classList.toggle('on',k===p));
+const score=p=>Object.values(S.got).filter(o=>o===p).length/2;
+const show=()=>['C','R'].forEach(p=>{$('s'+p).textContent=score(p);$('w'+p).textContent=S.wins[p]});
+const cards=()=>[...$('grid').children];
+
+function build(){
+  const n=S.deck.length, cols=n===12?4:n===16?4:5, rows=n/cols;
+  $('grid').style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`; $('grid').style.setProperty('--a',(cols*3/(rows*3.6)).toFixed(3));
+  $('grid').innerHTML=S.deck.map((k,i)=>`<button class="cd" data-i="${i}" aria-label="Card ${i+1}"><span class="in"><span class="b"></span><span class="f">${svg(k)}</span></span></button>`).join('');
+  for(const i in S.got)mark(+i);
+}
+function mark(i){const c=cards()[i];c.classList.add('got');c.style.setProperty('--o',COL[S.got[i]]);c.disabled=true;c.setAttribute('aria-label',`Card ${i+1}: ${S.deck[i]}`)}
+function ask(again){
+  light(S.turn); say(again?`A match! ${N[S.turn]}, go again!`:`${N[S.turn]}'s turn!`,S.turn);
+  if(!again)speak(`${N[S.turn]}'s turn!`); busy=false;
+}
+async function flip(i){
+  if(busy||!S.turn||S.got[i]!=null||open.includes(i))return; const id=run,p=S.turn,c=cards()[i];
+  open.push(i); c.classList.add('up'); c.setAttribute('aria-label',`Card ${i+1}: ${S.deck[i]}`); tone([[p==='C'?600:480,0,.07]]); speak(S.deck[i]+'!');
+  if(open.length<2)return;
+  busy=true; const [a,b]=open; open=[];
+  await wait(900); if(id!==run)return;
+  if(S.deck[a]===S.deck[b]){S.got[a]=S.got[b]=p;mark(a);mark(b);show();
+    tone([[523,0,.12],[659,.1,.12],[784,.2,.25]]); speak(`A match! ${N[p]} gets a point!`);
+    if(Object.keys(S.got).length===S.deck.length)return finish();
+    await wait(900); if(id!==run)return; ask(true);
+  }else{
+    tone([[300,0,.15],[240,.12,.2]],'sine'); say('Not a match!',p);
+    await wait(900); if(id!==run)return;
+    [a,b].forEach(k=>{const c=cards()[k];c.classList.remove('up');c.setAttribute('aria-label','Card '+(k+1))});
+    await wait(450); if(id!==run)return; S.turn=other(p); ask();
+  }
+}
+async function start(){
+  const id=++run; open=[]; busy=true;
+  S={turn:null,deck:mix(mix(Object.keys(PICS)).slice(0,size/2).flatMap(k=>[k,k])),got:{},wins:S.wins};
+  $('over').hidden=true; document.querySelectorAll('.conf').forEach(e=>e.remove()); build(); show(); light(null); playMusic();
+  if(peek){say('Look carefully!');speak('Look carefully!');await wait(500);if(id!==run)return;cards().forEach(c=>c.classList.add('up'));
+    await wait(peek*1000);if(id!==run)return;cards().forEach(c=>c.classList.remove('up'));await wait(600);if(id!==run)return}
+  say('Who goes first?'); speak('Who goes first?');
+  const first=Math.random()<.5?'C':'R'; let p=first;
+  for(let k=0;k<=12;k++){light(p);tone([[p==='C'?520:640,0,.07]]);await wait(90+k*k*2);if(id!==run)return;if(k<12)p=other(p)}
+  say(`${N[first]} goes first!`,first); speak(`${N[first]} goes first!`);
+  await wait(1700); if(id!==run)return; S.turn=first; ask();
+}
+function finish(){
+  const a=score('C'),b=score('R'),w=a>b?'C':b>a?'R':null; S.turn=null; busy=true;
+  $('go').textContent='Play again'; $('over').hidden=false;
+  if(!w){light(null);say("It's a tie!");speak("It's a tie! Well played, both of you!");$('card').className='card';$('duo').className='duo';
+    $('duo').innerHTML='<svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg>';$('ttl').textContent="It's a tie!";$('txt').textContent=`${a} pairs each. Play again to find the champion!`;return}
+  const l=other(w); S.wins[w]++; show(); light(w); say(`${N[w]} won!`,w); speak(`${N[w]} won! Well played, ${N[l]}!`);
+  $('card').className='card '+w; $('duo').className='duo one'; $('duo').innerHTML=`<svg aria-hidden="true"><use href="#${w}"/></svg>`;
+  $('ttl').textContent=`${N[w]} won!`; $('txt').textContent=`${N[w]} ${score(w)} pairs, ${N[l]} ${score(l)}. Well played, both of you!`;
+  tone([[523,0,.18],[523,.18,.12],[659,.32,.16],[784,.48,.16],[1047,.66,.6]]);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd02e','#d81e5b','#1f55d6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),5200)}
+}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.cd');if(c)flip(+c.dataset.i)});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+opt('size',v=>size=v); opt('peek',v=>peek=v);
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',()=>{run++;busy=true;hush();$('go').textContent='Start';$('ttl').textContent='Bunny vs Cat';$('card').className='card';$('duo').className='duo';$('duo').innerHTML='<svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg>';$('txt').textContent='Choose the number of cards and press Start.';$('over').hidden=false});
+$('mus').addEventListener('click',()=>{music=!music;$('mus').textContent=music?'Music on':'Music off';$('mus').setAttribute('aria-pressed',music);music?playMusic():stopMusic()});
+document.addEventListener('visibilitychange',()=>document.hidden?(hush(),stopMusic()):S.turn&&playMusic());
+$('snd').addEventListener('click',()=>{sound=!sound;if(!sound)hush();$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+S.deck=Array(12).fill('star'); build(); show();
+const boot=d=>{if(d?.wins){S.wins=d.wins;show()}};
+const hot=window.claude?.hot; hot?.snapshot?.(()=>({wins:S.wins}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-game="bricks"><head><meta charset="utf-8">
+<title>Brick breaker – free kids game | Bro Games</title>
+<meta name="description" content="Brick breaker for kids: bounce the ball and break every brick.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/bricks.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Brick breaker – free kids game | Bro Games"><meta property="og:description" content="Brick breaker for kids: bounce the ball and break every brick."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/bricks.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1E1B4B;--bg:#ece9ff;--acc:#E8505B;--sun:#FFC93C;--ok:#1aa35b;--no:#e23b3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.big,.f{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 22px 0;width:100%;max-width:1160px;margin:0 auto}
+header h1{font-size:clamp(24px,3vw,36px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pill b{font:600 22px Fredoka,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:12px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.over{position:fixed;inset:0;background:#1E1B4Bd0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:30px;padding:26px 32px 30px;text-align:center;max-width:560px;width:100%;border:6px solid var(--acc)}
+.card h2{font-size:clamp(32px,5vw,48px)}.card p{margin:10px auto 16px;max-width:42ch}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.opt button{min-height:46px;min-width:52px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font:600 28px Fredoka,sans-serif;min-height:64px;padding:8px 40px;border:0;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 0 var(--acc)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.pad{display:grid;grid-template:repeat(2,58px)/repeat(3,58px);gap:6px;justify-content:center}
+.pad button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:26px;box-shadow:0 4px 0 #0004;touch-action:none}
+.pad button:active{transform:translateY(3px);box-shadow:none}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+#cv{display:block;width:100%;max-width:calc((100vh - 170px)*1.43);margin:0 auto;aspect-ratio:1.43;border:5px solid var(--ink);border-radius:22px;background:#1E1B4B;touch-action:none;cursor:none}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<header><h1>Brick breaker</h1><div class="stats"><div class="pill">Score <b id="score">0</b></div><div class="pill">Lives <b id="lives">3</b></div><div class="pill">Level <b id="lvl">1</b></div><div class="pill">Best <b id="best">0</b></div><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><canvas id="cv" role="img" aria-label="Brick breaker game"></canvas></div>
+<div class="over" id="over"><div class="card"><h2 id="ttl">Brick breaker</h2><p id="txt">Move the paddle with your mouse, finger or arrow keys. Bounce the ball to break every brick. Click or press space to launch the ball. You have 3 lives!</p><div class="opt" id="spd"><button data-v=".8" aria-pressed="true">Slow</button><button data-v="1">Medium</button><button data-v="1.25">Fast</button></div><button class="go" id="go">Start</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let sound=true,ac;
+const tone=(list,type='triangle')=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch{}};
+const speak=t=>{if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),p=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(p)u.voice=p;u.lang=p?.lang||'en-IN';u.pitch=1.2;speechSynthesis.speak(u)}catch{}};
+try{speechSynthesis.getVoices()}catch{}
+const KEY='bro:best:'+document.documentElement.dataset.game;
+const getBest=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
+const setBest=v=>{if(v<=getBest())return false;try{localStorage.setItem(KEY,v)}catch{}return true};
+const yay=()=>{tone([[523,0,.18],[659,.16,.16],[784,.32,.16],[1047,.5,.5]]);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#FFC93C','#E8505B','#2EC4B6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const sndBtn=$('snd');sndBtn&&sndBtn.addEventListener('click',()=>{sound=!sound;sndBtn.textContent=sound?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',sound);if(!sound)try{speechSynthesis.cancel()}catch{}});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const W=800,H=560,cv=$('cv'),g=cv.getContext('2d'),COLS=['#E8505B','#ff8a1f','#FFC93C','#2EC4B6','#6cc7ff','#8a3fd1'];
+let pw=140,px=W/2,ball,bricks,score,lives,lvl,mode='idle',pace=.8,keys={},last=0;opt('spd',v=>pace=+v);
+function level(){const rows=3+Math.min(lvl,4),cols=8,bw=(W-40)/cols;bricks=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:20+c*bw+3,y:60+r*30,w:bw-6,h:24,c:COLS[r%COLS.length]});$('lvl').textContent=lvl;hold()}
+function hold(){ball={x:px,y:H-56,vx:0,vy:0,stuck:true}}
+function launch(){if(mode!=='play'||!ball.stuck)return;const s=330*pace*(1+(lvl-1)*.08),a=(Math.random()*.8-.4);ball.vx=s*Math.sin(a);ball.vy=-s*Math.cos(a);ball.stuck=false;tone([[440,0,.08]])}
+function draw(){const w=cv.clientWidth*Math.min(devicePixelRatio||1,2);if(Math.abs(cv.width-w)>1){cv.width=w;cv.height=w/1.43}g.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+ g.fillStyle='#1E1B4B';g.fillRect(0,0,W,H);bricks?.forEach(b=>{g.fillStyle=b.c;g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,6);g.fill();g.fillStyle='#ffffff44';g.fillRect(b.x+6,b.y+4,b.w-12,5)});
+ g.fillStyle='#FFF8EC';g.beginPath();g.roundRect(px-pw/2,H-40,pw,16,8);g.fill();
+ if(ball){g.fillStyle='#FFC93C';g.beginPath();g.arc(ball.x,ball.y,10,0,7);g.fill()}
+ if(mode==='play'&&ball?.stuck){g.fillStyle='#CFCBF0';g.font='600 30px Fredoka,sans-serif';g.textAlign='center';g.fillText('Click or press space to launch',W/2,H/2+60)}}
+function step(dt){px=Math.max(pw/2,Math.min(W-pw/2,px+((keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0))*620*dt));
+ if(ball.stuck){ball.x=px;return}const n=Math.ceil(Math.hypot(ball.vx,ball.vy)*dt/6);
+ for(let i=0;i<n;i++){ball.x+=ball.vx*dt/n;ball.y+=ball.vy*dt/n;
+  if(ball.x<10){ball.x=10;ball.vx*=-1}if(ball.x>W-10){ball.x=W-10;ball.vx*=-1}if(ball.y<10){ball.y=10;ball.vy*=-1}
+  if(ball.vy>0&&ball.y>H-50&&ball.y<H-24&&Math.abs(ball.x-px)<pw/2+10){const s=Math.hypot(ball.vx,ball.vy)*1.02,a=(ball.x-px)/(pw/2)*1.05;ball.vx=s*Math.sin(a);ball.vy=-Math.abs(s*Math.cos(a));ball.y=H-50;tone([[330,0,.06]])}
+  const hit=bricks.findIndex(b=>ball.x>b.x-10&&ball.x<b.x+b.w+10&&ball.y>b.y-10&&ball.y<b.y+b.h+10);
+  if(hit>=0){const b=bricks[hit];const ox=Math.min(ball.x-(b.x-10),b.x+b.w+10-ball.x),oy=Math.min(ball.y-(b.y-10),b.y+b.h+10-ball.y);if(ox<oy)ball.vx*=-1;else ball.vy*=-1;bricks.splice(hit,1);score+=10;$('score').textContent=score;tone([[600+rnd(400),0,.07]]);
+   if(!bricks.length){lvl++;yay();speak(`Level ${lvl}!`);level();return}}
+  if(ball.y>H+20){lives--;$('lives').textContent=lives;tone([[300,0,.2],[200,.18,.3]],'sine');if(!lives)return over();speak(`${lives} ${lives===1?'life':'lives'} left`);hold();return}}}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='play')step(dt);draw();requestAnimationFrame(frame)}
+function over(){mode='over';ball=null;const nb=setBest(score);$('best').textContent=getBest();$('ttl').textContent=nb?'New best score!':'Game over';$('txt').textContent=`You scored ${score} and reached level ${lvl}. Best: ${getBest()}.`;$('go').textContent='Play again';$('over').hidden=false;speak(nb?`New best score! ${score}!`:`Game over! You scored ${score}.`);if(nb)yay()}
+const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(pw/2,Math.min(W-pw/2,(e.clientX-r.left)*W/r.width))};
+cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',e=>{mv(e);launch()});
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','KeyA','KeyD','Space'].includes(e.code)){e.preventDefault();keys[e.code]=1;if(e.code==='Space')launch()}});addEventListener('keyup',e=>keys[e.code]=0);
+$('go').addEventListener('click',()=>{score=0;lives=3;lvl=1;$('score').textContent=0;$('lives').textContent=3;$('over').hidden=true;mode='play';level();speak('Break all the bricks!')});
+$('best').textContent=getBest();lvl=1;level();requestAnimationFrame(frame);
+}
+</script>
+</body></html>

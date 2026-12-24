@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-game="jigsaw"><head><meta charset="utf-8">
+<title>Jigsaw pictures – free kids game | Bro Games</title>
+<meta name="description" content="Free online jigsaw puzzles for kids with 6, 9 or 12 pieces.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/jigsaw.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Jigsaw pictures – free kids game | Bro Games"><meta property="og:description" content="Free online jigsaw puzzles for kids with 6, 9 or 12 pieces."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/jigsaw.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1E1B4B;--bg:#f1ecff;--acc:#7b3fc9;--sun:#FFC93C;--ok:#1aa35b;--no:#e23b3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.big,.f{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 22px 0;width:100%;max-width:1160px;margin:0 auto}
+header h1{font-size:clamp(24px,3vw,36px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pill b{font:600 22px Fredoka,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:12px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.over{position:fixed;inset:0;background:#1E1B4Bd0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:30px;padding:26px 32px 30px;text-align:center;max-width:560px;width:100%;border:6px solid var(--acc)}
+.card h2{font-size:clamp(32px,5vw,48px)}.card p{margin:10px auto 16px;max-width:42ch}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.opt button{min-height:46px;min-width:52px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font:600 28px Fredoka,sans-serif;min-height:64px;padding:8px 40px;border:0;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 0 var(--acc)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.pad{display:grid;grid-template:repeat(2,58px)/repeat(3,58px);gap:6px;justify-content:center}
+.pad button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:26px;box-shadow:0 4px 0 #0004;touch-action:none}
+.pad button:active{transform:translateY(3px);box-shadow:none}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+.area{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.board{position:relative;display:grid;border:5px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;aspect-ratio:3/2}
+.board .ghost{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
+.slot{position:relative;border:1px dashed #1E1B4B40}.slot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slot.drop{background:#FFC93C55}
+.tray{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;background:#fff;border:4px dashed #1E1B4B55;border-radius:18px;padding:12px;min-height:200px}
+.pc{padding:0;border:3px solid var(--ink);border-radius:8px;background:#fff;width:calc(33% - 7px);aspect-ratio:3/2;box-shadow:0 4px 0 #0003;overflow:hidden}
+.pc svg{display:block;width:100%;height:100%;pointer-events:none}.pc.sel{outline:5px solid #E8505B;outline-offset:2px}
+.pc.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.msg{font:600 22px Fredoka,sans-serif;margin:0;text-align:center}
+@media(max-width:760px){.area{grid-template-columns:1fr}.pc{width:calc(25% - 8px)}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sc-space" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1E1B4B"/><circle cx="40" cy="40" r="3" fill="#fff"/><circle cx="120" cy="90" r="2" fill="#fff"/><circle cx="210" cy="30" r="3" fill="#fff"/><circle cx="300" cy="70" r="2" fill="#fff"/><circle cx="520" cy="40" r="3" fill="#fff"/><circle cx="560" cy="140" r="2" fill="#fff"/><circle cx="80" cy="200" r="2" fill="#fff"/><circle cx="460" cy="90" r="2" fill="#fff"/><circle cx="30" cy="330" r="3" fill="#fff"/><circle cx="250" cy="350" r="2" fill="#fff"/><circle cx="580" cy="300" r="3" fill="#fff"/><circle cx="400" cy="30" r="2" fill="#fff"/><circle cx="470" cy="290" r="80" fill="#2EC4B6"/><ellipse cx="470" cy="290" rx="130" ry="22" fill="none" stroke="#FFC93C" stroke-width="10" transform="rotate(-15 470 290)"/><circle cx="110" cy="110" r="42" fill="#f4f7e6"/><circle cx="95" cy="100" r="9" fill="#d9e2cf"/><circle cx="125" cy="125" r="12" fill="#d9e2cf"/><g transform="rotate(25 280 210)"><path d="M280 80q45 50 40 150h-80q-5-100 40-150Z" fill="#f4f4f8"/><circle cx="280" cy="160" r="20" fill="#6cc7ff" stroke="#1E1B4B" stroke-width="6"/><path d="M240 200l-30 50h34ZM320 200l30 50h-34Z" fill="#E8505B"/><path d="M260 232h40l-20 70Z" fill="#FFC93C"/><path d="M268 232h24l-12 40Z" fill="#ff8a1f"/></g></symbol><symbol id="sc-farm" viewBox="0 0 600 400"><rect width="600" height="400" fill="#9fdcff"/><circle cx="510" cy="80" r="46" fill="#FFC93C"/><ellipse cx="150" cy="420" rx="300" ry="150" fill="#5cc24b"/><ellipse cx="480" cy="430" rx="280" ry="160" fill="#4aae3c"/><path d="M90 130q30-30 60 0 30-20 50 10H70q0-20 20-10Z" fill="#fff"/><path d="M330 90q25-25 50 0 25-15 40 8H310q0-15 20-8Z" fill="#fff"/><path d="M230 330V210l70-60 70 60v120Z" fill="#d6342f"/><path d="M220 215l80-72 80 72" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M275 330v-60h50v60Z" fill="#fff"/><path d="M275 270l50 60M325 270l-50 60" stroke="#d6342f" stroke-width="6"/><rect x="280" y="200" width="40" height="30" fill="#fff"/><rect x="460" y="230" width="22" height="90" fill="#8a4b1f"/><circle cx="471" cy="215" r="50" fill="#2f8f2f"/><circle cx="452" cy="200" r="7" fill="#e5262b"/><circle cx="490" cy="225" r="7" fill="#e5262b"/><circle cx="470" cy="180" r="7" fill="#e5262b"/><path d="M40 330h150M40 300h150" stroke="#fff" stroke-width="8"/><rect x="45" y="285" width="10" height="55" fill="#fff"/><rect x="95" y="285" width="10" height="55" fill="#fff"/><rect x="145" y="285" width="10" height="55" fill="#fff"/><rect x="180" y="285" width="10" height="55" fill="#fff"/></symbol><symbol id="sc-sea" viewBox="0 0 600 400"><rect width="600" height="400" fill="#2a7fd4"/><rect width="600" height="120" fill="#4aa3ea"/><path d="M0 340q150-30 300 0t300 0V400H0Z" fill="#f3d79a"/><path d="M80 345q-20-60 0-110t0-100" stroke="#2fae3a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M520 350q20-50 0-100t0-80" stroke="#2fae3a" stroke-width="14" fill="none" stroke-linecap="round"/><g transform="translate(250 170)"><path d="M-80 0q80-70 160 0-80 70-160 0Z" fill="#ff8a1f"/><path d="M76 0l50-40v80Z" fill="#ff8a1f"/><path d="M-20-40v80M20-45v90" stroke="#fff" stroke-width="10"/><circle cx="-50" cy="-8" r="9" fill="#1E1B4B"/></g><g transform="translate(430 260) scale(.6)"><path d="M-80 0q80-70 160 0-80 70-160 0Z" fill="#FFC93C"/><path d="M76 0l50-40v80Z" fill="#FFC93C"/><circle cx="-50" cy="-8" r="9" fill="#1E1B4B"/></g><path d="m330 330 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3Z" fill="#E8505B"/><circle cx="150" cy="120" r="10" fill="none" stroke="#cdeeff" stroke-width="3"/><circle cx="170" cy="80" r="7" fill="none" stroke="#cdeeff" stroke-width="3"/><circle cx="160" cy="45" r="5" fill="none" stroke="#cdeeff" stroke-width="3"/><circle cx="380" cy="150" r="8" fill="none" stroke="#cdeeff" stroke-width="3"/><circle cx="395" cy="110" r="5" fill="none" stroke="#cdeeff" stroke-width="3"/></symbol></svg>
+<header><h1>Jigsaw pictures</h1><div class="stats"><div class="pill">Pieces <b id="left">0</b> left</div><div class="pill">Done <b id="best">0</b></div><button class="pill" id="ghostBtn" aria-pressed="true">Hint picture on</button><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><p class="msg" id="msg">Tap a piece, then tap where it goes. You can drag pieces too.</p><div class="area"><div class="board" id="board"></div><div class="tray" id="tray" aria-label="Puzzle pieces"></div></div></div>
+<div class="over" id="over"><div class="card"><h2 id="ttl">Jigsaw pictures</h2><p id="txt">Put the pieces back to rebuild the picture. Pick a picture and how many pieces.</p>
+<div class="opt" id="pic"><button data-v="space" aria-pressed="true">Rocket</button><button data-v="farm">Farm</button><button data-v="sea">Under the sea</button></div>
+<div class="opt" id="size"><button data-v="3,2" aria-pressed="true">6 pieces</button><button data-v="3,3">9 pieces</button><button data-v="4,3">12 pieces</button></div><button class="go" id="go">Start</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let sound=true,ac;
+const tone=(list,type='triangle')=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch{}};
+const speak=t=>{if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),p=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(p)u.voice=p;u.lang=p?.lang||'en-IN';u.pitch=1.2;speechSynthesis.speak(u)}catch{}};
+try{speechSynthesis.getVoices()}catch{}
+const KEY='bro:best:'+document.documentElement.dataset.game;
+const getBest=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
+const setBest=v=>{if(v<=getBest())return false;try{localStorage.setItem(KEY,v)}catch{}return true};
+const yay=()=>{tone([[523,0,.18],[659,.16,.16],[784,.32,.16],[1047,.5,.5]]);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#FFC93C','#E8505B','#2EC4B6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const sndBtn=$('snd');sndBtn&&sndBtn.addEventListener('click',()=>{sound=!sound;sndBtn.textContent=sound?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',sound);if(!sound)try{speechSynthesis.cancel()}catch{}});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let pic='space',size='3,2',C,R,sel=null,left=0,ghost=true;opt('pic',v=>pic=v);opt('size',v=>size=v);
+const piece=i=>{const c=i%C,r=Math.floor(i/C),w=600/C,h=400/R;return `<svg viewBox="${c*w} ${r*h} ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><use href="#sc-${pic}" width="600" height="400"/></svg>`};
+function build(){[C,R]=size.split(',').map(Number);left=C*R;$('left').textContent=left;sel=null;
+ const b=$('board');b.style.gridTemplate=`repeat(${R},1fr)/repeat(${C},1fr)`;
+ b.innerHTML=`<svg class="ghost" id="ghost" viewBox="0 0 600 400" aria-hidden="true" ${ghost?'':'hidden'}><use href="#sc-${pic}"/></svg>`+Array.from({length:C*R},(_,i)=>`<div class="slot" data-i="${i}" aria-label="Space ${i+1}"></div>`).join('');
+ $('tray').innerHTML=mix([...Array(C*R).keys()]).map(i=>`<button class="pc" data-i="${i}" draggable="true" aria-label="Piece">${piece(i)}</button>`).join('')}
+function pickPc(p){document.querySelectorAll('.pc.sel').forEach(x=>x.classList.remove('sel'));sel=p;p.classList.add('sel');tone([[600,0,.05]])}
+function place(p,slot){if(slot.firstChild)return;if(p.dataset.i===slot.dataset.i){slot.innerHTML=piece(+p.dataset.i);p.remove();sel=null;left--;$('left').textContent=left;tone([[520,0,.08],[780,.07,.12]]);
+  if(!left){const n=getBest()+1;setBest(n);$('best').textContent=n;$('msg').textContent='You finished the picture!';speak('You did it! The picture is finished!');yay();setTimeout(()=>{$('ttl').textContent='Well done!';$('txt').textContent=`Puzzles finished: ${n}. Try another picture!`;$('go').textContent='Play again';$('over').hidden=false},1800)}}
+ else{p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');tone([[220,0,.15]],'sine');$('msg').textContent='Not there, try another space!'}}
+$('tray').addEventListener('click',e=>{const p=e.target.closest('.pc');if(p)pickPc(p)});
+$('board').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s&&sel)place(sel,s)});
+$('tray').addEventListener('dragstart',e=>{const p=e.target.closest('.pc');if(p){pickPc(p);e.dataTransfer.setData('text/plain',p.dataset.i)}});
+$('board').addEventListener('dragover',e=>{const s=e.target.closest('.slot');if(s){e.preventDefault();s.classList.add('drop')}});
+$('board').addEventListener('dragleave',e=>{e.target.closest('.slot')?.classList.remove('drop')});
+$('board').addEventListener('drop',e=>{const s=e.target.closest('.slot');if(s&&sel){e.preventDefault();s.classList.remove('drop');place(sel,s)}});
+$('ghostBtn').addEventListener('click',()=>{ghost=!ghost;$('ghostBtn').textContent='Hint picture '+(ghost?'on':'off');$('ghostBtn').setAttribute('aria-pressed',ghost);$('ghost')&&($('ghost').hidden=!ghost)});
+$('go').addEventListener('click',()=>{$('over').hidden=true;build();$('msg').textContent='Tap a piece, then tap where it goes. You can drag pieces too.';speak('Put the pieces back together!')});
+$('best').textContent=getBest();build();
+}
+</script>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-game="science"><head><meta charset="utf-8">
+<title>Science quiz – free kids game | Bro Games</title>
+<meta name="description" content="Science quiz for kids: plants, animals, space, weather and the human body.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/science.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Science quiz – free kids game | Bro Games"><meta property="og:description" content="Science quiz for kids: plants, animals, space, weather and the human body."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/science.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1E1B4B;--bg:#effbf3;--acc:#2EC4B6;--sun:#FFC93C;--ok:#1aa35b;--no:#e23b3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.big,.f{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 22px 0;width:100%;max-width:1160px;margin:0 auto}
+header h1{font-size:clamp(24px,3vw,36px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pill b{font:600 22px Fredoka,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:12px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.over{position:fixed;inset:0;background:#1E1B4Bd0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:30px;padding:26px 32px 30px;text-align:center;max-width:560px;width:100%;border:6px solid var(--acc)}
+.card h2{font-size:clamp(32px,5vw,48px)}.card p{margin:10px auto 16px;max-width:42ch}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.opt button{min-height:46px;min-width:52px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font:600 28px Fredoka,sans-serif;min-height:64px;padding:8px 40px;border:0;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 0 var(--acc)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.pad{display:grid;grid-template:repeat(2,58px)/repeat(3,58px);gap:6px;justify-content:center}
+.pad button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:26px;box-shadow:0 4px 0 #0004;touch-action:none}
+.pad button:active{transform:translateY(3px);box-shadow:none}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+.stage{background:#fff;border:5px solid var(--ink);border-radius:28px;padding:22px;display:grid;gap:16px;text-align:center;box-shadow:0 8px 0 var(--ink)}
+.q{font:600 clamp(34px,5vw,60px) Fredoka,sans-serif;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.opts button{min-height:90px;border:4px solid var(--ink);border-radius:20px;background:#f4f1ff;font:600 clamp(28px,3.4vw,42px) Fredoka,sans-serif;box-shadow:0 6px 0 var(--ink)}
+.opts button:hover:not(:disabled){transform:translateY(-3px)}.opts button:disabled{cursor:default}
+.opts button.ok{background:var(--ok);color:#fff}.opts button.no{background:var(--no);color:#fff}.opts button.dim{opacity:.4}
+.hear{justify-self:center;min-height:44px;padding:0 18px;border:3px solid var(--ink);border-radius:14px;background:var(--sun)}
+.msg{font:600 26px Fredoka,sans-serif;min-height:34px;margin:0}.opts button{font-size:clamp(22px,2.6vw,32px)}.topic{justify-self:center;background:var(--acc);color:#1E1B4B;border-radius:99px;padding:4px 16px;font:600 20px Fredoka,sans-serif;margin:0}.q{font-size:clamp(28px,3.6vw,44px)}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<header><h1>Science quiz</h1><div class="stats"><div class="pill">Question <b id="num">1</b>/10</div><div class="pill">Right <b id="score">0</b></div><div class="pill">Best <b id="best">0</b>/10</div><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><section class="stage" aria-live="polite"><p class="topic" id="topic">Science</p><h2 class="q" id="q">Ready?</h2><div class="opts" id="opts"></div><p class="msg" id="msg"></p><button class="hear" id="hear">Hear again</button></section></div>
+<div class="over" id="over"><div class="card"><h2 id="ttl">Science quiz</h2><p id="txt">Questions about plants, animals, space, weather and your body. The voice reads every question. 10 questions!</p><button class="go" id="go">Start</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let sound=true,ac;
+const tone=(list,type='triangle')=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch{}};
+const speak=t=>{if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),p=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(p)u.voice=p;u.lang=p?.lang||'en-IN';u.pitch=1.2;speechSynthesis.speak(u)}catch{}};
+try{speechSynthesis.getVoices()}catch{}
+const KEY='bro:best:'+document.documentElement.dataset.game;
+const getBest=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
+const setBest=v=>{if(v<=getBest())return false;try{localStorage.setItem(KEY,v)}catch{}return true};
+const yay=()=>{tone([[523,0,.18],[659,.16,.16],[784,.32,.16],[1047,.5,.5]]);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#FFC93C','#E8505B','#2EC4B6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const sndBtn=$('snd');sndBtn&&sndBtn.addEventListener('click',()=>{sound=!sound;sndBtn.textContent=sound?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',sound);if(!sound)try{speechSynthesis.cancel()}catch{}});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const SQ=[["Space", "Which planet do we live on?", "Earth", "Mars", "Jupiter"], ["Plants", "What do plants need to make their food?", "Sunlight", "Moonlight", "Sand"], ["Animals", "How many legs does an insect have?", "6", "8", "4"], ["Animals", "How many legs does a spider have?", "8", "6", "10"], ["Space", "What is the closest star to Earth?", "The Sun", "The Moon", "Mars"], ["Plants", "Which part of a plant takes in water from the soil?", "Roots", "Flowers", "Leaves"], ["Body", "Which gas do we need to breathe in to live?", "Oxygen", "Carbon dioxide", "Helium"], ["Body", "Which organ pumps blood around the body?", "Heart", "Lungs", "Stomach"], ["Body", "Which organs do we breathe with?", "Lungs", "Heart", "Liver"], ["Materials", "What do we call frozen water?", "Ice", "Steam", "Salt"], ["Animals", "What does a caterpillar turn into?", "Butterfly", "Bee", "Spider"], ["Animals", "Which of these is a mammal?", "Whale", "Shark", "Octopus"], ["Space", "Which is the biggest planet?", "Jupiter", "Earth", "Mercury"], ["Space", "Which planet is the hottest?", "Venus", "Mercury", "Mars"], ["Animals", "What do bees make?", "Honey", "Milk", "Silk"], ["Animals", "What do fish breathe through?", "Gills", "Lungs", "Noses"], ["Body", "Which sense do we use our nose for?", "Smell", "Taste", "Hearing"], ["Animals", "What do we call animals that eat only plants?", "Herbivores", "Carnivores", "Omnivores"], ["Weather", "What makes a rainbow?", "Sunlight and raindrops", "Wind and clouds", "Snow and ice"], ["Animals", "Which is the largest animal on Earth?", "Blue whale", "Elephant", "Giraffe"], ["Space", "What does the Moon travel around?", "Earth", "The Sun", "Mars"], ["Space", "Which planet is called the Red Planet?", "Mars", "Venus", "Saturn"], ["Materials", "At what temperature does water boil?", "100 °C", "50 °C", "0 °C"], ["Space", "About how many days does Earth take to go around the Sun?", "365", "30", "100"], ["Animals", "A tadpole grows up into which animal?", "Frog", "Fish", "Duck"], ["Body", "Which bone protects our brain?", "Skull", "Ribs", "Spine"], ["Materials", "Which of these is pulled by a magnet?", "Iron", "Wood", "Plastic"], ["Forces", "What pulls things down towards the ground?", "Gravity", "Magnetism", "Wind"], ["Weather", "Which season brings lots of rain in India?", "Monsoon", "Winter", "Spring"], ["Plants", "What do seeds grow into?", "Plants", "Rocks", "Clouds"]];let list=[],n=0,right=0,cur=null,live=false;
+const say=()=>speak(`${cur.q} ${cur.opts.join(', or ')}?`);
+function ask(){const [t,q,a,...w]=list[n];cur={t,q,a,opts:mix([a,...w])};$('num').textContent=n+1;$('topic').textContent=t;$('q').textContent=q;$('msg').textContent='';
+ $('opts').innerHTML=cur.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');say();live=true}
+async function answer(i){if(!live)return;live=false;const ok=cur.opts[i]===cur.a;[...$('opts').children].forEach((b,k)=>{b.disabled=true;b.classList.add(cur.opts[k]===cur.a?'ok':k===i?'no':'dim')});
+ n++;if(ok){right++;$('score').textContent=right;tone([[523,0,.1],[784,.1,.2]])}else tone([[300,0,.2],[220,.2,.3]],'sine');
+ $('msg').textContent=ok?'Correct!':`The answer is ${cur.a}.`;speak(ok?'Correct!':`The answer is ${cur.a}.`);await wait(ok?1500:2600);n<10?ask():finish()}
+function finish(){const nb=setBest(right);$('best').textContent=getBest();$('ttl').textContent=right===10?'Science star!':nb?'New best!':'Well done!';$('txt').textContent=`You got ${right} out of 10.`;$('go').textContent='Play again';$('over').hidden=false;speak(`You got ${right} out of ten!`);if(right>=8||nb)yay()}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)});addEventListener('keydown',e=>{if(/^[1-3]$/.test(e.key)&&live)answer(+e.key-1)});
+$('hear').addEventListener('click',()=>cur&&say());
+$('go').addEventListener('click',()=>{list=mix(SQ).slice(0,10);n=0;right=0;$('score').textContent=0;$('over').hidden=true;ask()});$('best').textContent=getBest();
+}
+</script>
+</body></html>

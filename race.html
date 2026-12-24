@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Race to the castle – free kids game | Bro Games</title>
+<meta name="description" content="Two-player dice race for kids, like snakes and ladders: climb rainbows, dodge slides, reach the castle.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/race.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Race to the castle – free kids game | Bro Games"><meta property="og:description" content="Two-player dice race for kids, like snakes and ladders: climb rainbows, dodge slides, reach the castle."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/race.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17324a;--grass:#86d25c;--grass2:#74c44b;--c:#d81e5b;--r:#1f55d6;--sun:#ffd02e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;background:radial-gradient(ellipse 60% 45% at 12% 100%,var(--grass2) 99.6%,#0000),radial-gradient(ellipse 70% 38% at 88% 100%,#69b942 99.6%,#0000),var(--grass)}
+h1,h2,.big,.say,.nm{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.C{--p:var(--c)}.R{--p:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="face"><circle cx="60" cy="60" r="51"/></clipPath></defs>
+<symbol id="C" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#d81e5b"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZTFlYSIvPjxwYXRoIGQ9Ik0yMiA1OCAxOCAxNCA1MCAzMlpNOTggNThsNC00NC0zMiAxOFoiIGZpbGw9IiNmMjhhMmUiLz48cGF0aCBkPSJNMjcgNDJsLTMtMTggMTUgOVpNOTMgNDJsMy0xOC0xNSA5WiIgZmlsbD0iI2ZmYzdjZiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjcwIiByeD0iNDYiIHJ5PSI0MSIgZmlsbD0iI2YyOGEyZSIvPjxwYXRoIGQ9Ik02MCAzMHYxN000NyAzMmwzIDEzTTczIDMybC0zIDEzIiBzdHJva2U9IiNiOTVhMTAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iODciIHJ4PSIyMyIgcnk9IjE3IiBmaWxsPSIjZmZmM2UwIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI2NiIgcj0iOCIgZmlsbD0iIzJiMTc0NyIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNjYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSI2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik01NCA3OGgxMmwtNiA3WiIgZmlsbD0iI2Q4MWU1YiIvPjxwYXRoIGQ9Ik02MCA4NXEtMSA4LTEwIDZNNjAgODVxMSA4IDEwIDZNMzAgODIgMTAgNzhNMzAgODlsLTE5IDRNOTAgODJsMjAtNE05MCA4OWwxOSA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjE3NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTg2IDMwIDcwIDE5djIyWk04NiAzMGwxNy0xMXYyMloiIGZpbGw9IiNkODFlNWIiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmY3YmE1Ii8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+<symbol id="R" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#1f55d6"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2RiZTdmZiIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMxKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKDggNzggMzEpIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzIiIHJ4PSI1IiByeT0iMjAiIGZpbGw9IiNmZmI5Y2IiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMyKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMyIiByeD0iNSIgcnk9IjIwIiBmaWxsPSIjZmZiOWNiIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDc4IDMyKSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iNDEiIHJ5PSIzNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkwIiByPSI4IiBmaWxsPSIjZmZkMGRjIi8+PGNpcmNsZSBjeD0iODkiIGN5PSI5MCIgcj0iOCIgZmlsbD0iI2ZmZDBkYyIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNzYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI3NyIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjMmIxNzQ3Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSI3MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzMiIHI9IjMiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI4NiIgcng9IjUiIHJ5PSI0IiBmaWxsPSIjZmY3YmE1Ii8+PHBhdGggZD0iTTYwIDkwcS0xIDctOSA1TTYwIDkwcTEgNyA5IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTUgOThoMTB2OUg1NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYwIDUwIDQzIDM5djIyWk02MCA1MGwxNy0xMXYyMloiIGZpbGw9IiMxZjU1ZDYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjOGZiMWZmIi8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 1.500 3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1Z" fill="#f5a800"/></symbol>
+</svg>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 24px 0;width:100%;max-width:1320px;margin:auto auto 0}
+h1{font-size:clamp(24px,3vw,38px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+main{width:100%;max-width:1320px;margin:0 auto auto;padding:10px 24px 16px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,190px);gap:22px;align-items:center}
+.pl{background:#fff;border:4px solid var(--p);border-radius:26px;padding:12px;text-align:center;transition:.3s}
+.pl>svg{width:min(100%,120px);aspect-ratio:1;display:block;margin:auto}
+.pl .nm{font-size:30px;color:var(--p)}
+.pl.on{background:var(--p);color:#fff;box-shadow:0 10px 0 var(--ink);transform:scale(1.05)}.pl.on .nm{color:#fff}
+.die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:96px;height:96px;padding:14px;margin:12px auto 4px;background:#fff;border:4px solid var(--ink);border-radius:22px;place-items:center;opacity:.3}
+.die i{width:17px;height:17px;border-radius:50%;background:var(--ink);visibility:hidden}
+.pl.on .die{opacity:1}.die:disabled{cursor:default}
+.die:not(:disabled){animation:nudge .6s infinite alternate ease-in-out;box-shadow:0 6px 0 var(--sun)}
+.die.roll{animation:spin .35s infinite linear}
+@keyframes nudge{to{transform:translateY(-7px) rotate(5deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<header><h1>Race to the castle</h1><div class="tools"><button id="mus" aria-pressed="true">Music on</button><button id="snd" aria-pressed="true">Sound on</button><button id="again">New game</button></div></header>
+<main>
+<section class="pl C" id="pC" aria-label="Cat"><svg aria-hidden="true"><use href="#C"/></svg><div><div class="nm">Cat</div><div>Games won: <span id="wC">0</span></div></div><button class="die" id="dC" disabled aria-label="Roll Cat's dice"></button></section>
+
+<style>
+.mid{display:grid;gap:8px}
+.say{justify-self:center;text-align:center;background:var(--p,var(--ink));color:#fff;font-size:clamp(20px,2.3vw,30px);padding:12px 28px;border-radius:99px;transition:background .2s}
+#board{width:100%;max-height:calc(100vh - 190px);min-height:200px;display:block;overflow:visible}
+#board text{font:400 30px "Lilita One","Arial Rounded MT Bold",sans-serif;fill:var(--ink);text-anchor:middle}
+.tok{transition:transform .24s cubic-bezier(.4,0,.4,1.5)}.tok.free{transition:none}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.key span{display:flex;align-items:center;gap:7px}.key svg{width:34px;height:22px}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;padding-inline:14px;gap:14px}.mid{grid-column:1/-1;grid-row:2}#board{max-height:none}.pl>svg{width:64px}.pl .nm{font-size:22px}.pl.on{transform:none}header{padding-inline:14px}}
+</style>
+<div class="mid"><div class="say" id="say" role="status">First to the castle wins!</div>
+<svg id="board" viewBox="0 -24 1000 604" role="img" aria-label="Stepping stone path from Start to the castle"></svg>
+<div class="key"><span><svg viewBox="0 0 34 22" aria-hidden="true"><g fill="none" stroke-width="4"><path d="M4 22a13 13 0 0 1 26 0" stroke="#ef3e4a"/><path d="M8 22a9 9 0 0 1 18 0" stroke="#ffd02e"/><path d="M12 22a5 5 0 0 1 10 0" stroke="#2f8df0"/></g></svg>Rainbow: go up</span><span><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M4 5q12 0 14 7t13 6" fill="none" stroke="#7b3fc9" stroke-width="8" stroke-linecap="round"/></svg>Slide: go down</span><span><svg aria-hidden="true"><use href="#star"/></svg>Star: roll again</span></div></div>
+<section class="pl R" id="pR" aria-label="Bunny"><svg aria-hidden="true"><use href="#R"/></svg><div><div class="nm">Bunny</div><div>Games won: <span id="wR">0</span></div></div><button class="die" id="dR" disabled aria-label="Roll Bunny's dice"></button></section>
+</main>
+
+<style>
+.over{position:fixed;inset:0;background:#17324ad9;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:32px;padding:26px 34px 30px;text-align:center;max-width:540px;width:100%;border:6px solid var(--p,#5fb236)}
+.card h2{font-size:clamp(32px,5vw,50px);color:var(--p,var(--ink))}.card p{margin:12px auto;max-width:40ch}
+.duo{display:flex;justify-content:center;gap:14px}.duo svg{width:130px;height:130px}.duo.one svg{width:190px;height:190px;animation:nudge .5s infinite alternate ease-in-out}
+.go{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-size:28px;min-height:64px;padding:8px 38px;border:0;border-radius:20px;background:var(--p,#2c7a12);color:#fff;box-shadow:0 7px 0 var(--ink);margin-top:8px}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+</style>
+<div class="over" id="over"><div class="card" id="card"><div class="duo" id="duo"><svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg></div><h2 id="ttl">Race to the castle</h2><p id="txt">Take turns to roll your dice and hop along the stones. Rainbows carry you up, slides take you down, and a star gives you another roll. First to the castle wins!</p><button class="go" id="go">Start</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), N={C:'Cat',R:'Bunny'}, other=p=>p==='C'?'R':'C';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const END=31, LINKS={3:13,9:21,18:27,12:5,20:10,25:22,28:17}, STARS=[6,15,23];
+const WORD=['','One','Two','Three','Four','Five','Six'];
+let S={turn:null,pos:{C:0,R:0},wins:{C:0,R:0}}, live=false, run=0, sound=true, ac;
+
+const tone=(list,type='triangle')=>{ if(!sound)return; try{
+  ac??=new AudioContext(); ac.resume();
+  list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+}catch{} };
+
+// Background music: a cheerful tune made in the browser. Each step is half a beat; numbers are MIDI notes, 0 is a rest.
+const TUNE=[67,67,72,0,71,72,74,0, 76,0,74,72,69,0,0,0, 65,65,69,0,67,69,72,0, 71,0,69,71,67,0,0,0,
+            67,67,72,0,74,76,79,0, 81,0,79,76,72,0,0,0, 77,0,76,74,71,0,74,0, 72,0,67,0,72,0,0,0];
+const BASS=[48,45,41,43,48,45,43,48], STEP=.18;
+let music=true, vol, beat=0, next=0, timer;
+const note=(m,t,len,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+len)};
+const tick=()=>{ if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.6){const b=BASS[beat>>3],s=beat%8;
+    if(TUNE[beat])note(TUNE[beat],next,.34,.5,'triangle');
+    if(s%4===0)note(b+(s?7:0),next,.5,.55,'sine');
+    if(s%4===2){note(b+16-(b===45?1:0),next,.16,.16,'triangle');note(b+19,next,.16,.16,'triangle')}
+    next+=STEP;beat=(beat+1)%TUNE.length}};
+const playMusic=()=>{ if(!music||timer||document.hidden)return; try{
+  ac??=new AudioContext(); ac.resume(); if(!vol){vol=ac.createGain();vol.connect(ac.destination)}
+  vol.gain.cancelScheduledValues(0);vol.gain.value=.11;next=0;tick();timer=setInterval(tick,200)}catch{} };
+const stopMusic=()=>{clearInterval(timer);timer=0;if(vol)vol.gain.value=0};
+
+// Spoken calls, using the computer's own voice. The music goes quieter while it talks.
+let talk;
+const duck=on=>{if(vol&&timer)vol.gain.value=on?.03:.11};
+const hush=()=>{try{speechSynthesis.cancel()}catch{} duck(false)};
+const speak=t=>{ if(!sound||!window.speechSynthesis)return; try{
+  speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(t), v=speechSynthesis.getVoices();
+  const pick=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)); if(pick)u.voice=pick;
+  u.lang=pick?.lang||'en-IN'; u.rate=1; u.pitch=1.2;
+  u.onstart=()=>talk===u&&duck(true); u.onend=u.onerror=()=>talk===u&&duck(false);
+  speechSynthesis.speak(u)}catch{} };
+try{speechSynthesis.getVoices()}catch{}
+
+
+
+// The path: 4 rows of 8 stones, going left to right and then back, bottom to top
+const at=i=>{const r=i>>3,c=r%2?7-i%8:i%8;return{x:75+c*121,y:505-r*142}};
+const link=(a,b)=>{const p=at(a),q=at(b),dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy),k=a<b?34:-34;return`M${p.x} ${p.y}Q${(p.x+q.x)/2-dy/l*k} ${(p.y+q.y)/2+dx/l*k} ${q.x} ${q.y}`};
+const stones=Array.from({length:END+1},(_,i)=>i);
+const flower=([x,y,c])=>`<g transform="translate(${x} ${y})" fill="${c}"><circle cy="-7" r="6"/><circle cx="7" r="6"/><circle cy="7" r="6"/><circle cx="-7" r="6"/><circle r="5" fill="#ffd02e"/></g>`;
+$('board').innerHTML=
+ [[135,435,'#fff'],[860,430,'#ff8fb8'],[985,290,'#fff'],[22,290,'#ff8fb8'],[860,148,'#fff'],[256,150,'#ff8fb8'],[500,565,'#fff'],[740,8,'#ff8fb8'],[378,12,'#fff']].map(flower).join('')+
+ `<path d="M${stones.map(i=>{const p=at(i);return p.x+' '+p.y}).join('L')}" fill="none" stroke="#f3d79a" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/>`+
+ Object.entries(LINKS).map(([a,b])=>{const d=link(+a,b),up=a<b;return (up?[['#fff',36],['#ef3e4a',30],['#ffd02e',20],['#2f8df0',10]]:[['#fff',34],['#7b3fc9',28],['#b78cf0',14]]).map(([c,w],k)=>`<path ${k?'':`id="l${a}"`} d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}).join('')+
+ stones.slice(0,END).map(i=>{const p=at(i),up=LINKS[i]>i,dn=LINKS[i]<i,st=STARS.includes(i);
+  return`<circle cx="${p.x}" cy="${p.y+6}" r="37" fill="#3f8a23" opacity=".45"/><circle cx="${p.x}" cy="${p.y}" r="37" fill="${up?'#c9ecff':dn?'#e4d2ff':st?'#fff0a8':'#fff'}" stroke="#17324a" stroke-width="4"/>`+(st?`<use href="#star" x="${p.x-27}" y="${p.y-28}" width="54" height="54"/>`:`<text x="${p.x}" y="${p.y+(i?11:8)}" ${i?'':'style="font-size:22px"'}>${i||'Start'}</text>`)}).join('')+
+ // castle
+ `<g transform="translate(${at(END).x} ${at(END).y})" stroke="#17324a" stroke-width="4" stroke-linejoin="round"><path d="M-62 48V-28h26v22h72v-22h26v76Z" fill="#ffc2da"/><path d="M-24-6v-46h48v46" fill="#ff9cc3"/><path d="M-68-28l19-40 19 40ZM30-28l19-40 19 40ZM-30-52 0-98l30 46Z" fill="#d81e5b"/><path d="M-15 48V24a15 15 0 0 1 30 0v24Z" fill="#17324a"/><circle cy="-32" r="8" fill="#ffd02e"/><path d="M0-98v-20l22 8-22 8" fill="#ffd02e"/></g>`+
+ ['C','R'].map(p=>`<g class="tok" id="t${p}"><use href="#${p}" x="-39" y="-39" width="78" height="78"/></g>`).join('');
+
+const put=(p,x,y)=>$('t'+p).style.transform=`translate(${x}px,${y}px)`;
+const place=()=>['C','R'].forEach(p=>{const q=at(S.pos[p]),same=S.pos.C===S.pos.R;put(p,q.x+(same?(p==='C'?-24:24):0),q.y-(same?4:0))});
+const face=(p,n)=>{const on=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n];$('d'+p).innerHTML=Array.from({length:9},(_,i)=>`<i${on.includes(i)?' style="visibility:visible"':''}></i>`).join('')};
+const say=(t,p)=>{$('say').textContent=t;$('say').className='say '+(p||'')};
+const light=p=>['C','R'].forEach(k=>$('p'+k).classList.toggle('on',k===p));
+const setLive=on=>{live=on;['C','R'].forEach(p=>$('d'+p).disabled=!(on&&p===S.turn))};
+const wins=()=>['C','R'].forEach(p=>$('w'+p).textContent=S.wins[p]);
+
+function ask(again){
+  light(S.turn); say(again?`${N[S.turn]}, roll again!`:`${N[S.turn]}'s turn! Roll your dice`,S.turn);
+  speak(again?`A star! ${N[S.turn]}, roll again!`:`${N[S.turn]}'s turn!`); setLive(true);
+}
+async function start(){
+  const id=++run; S.turn=null; S.pos={C:0,R:0}; setLive(false);
+  $('over').hidden=true; document.querySelectorAll('.conf').forEach(e=>e.remove());
+  ['C','R'].forEach(p=>{$('t'+p).classList.remove('free');$('d'+p).classList.remove('roll');face(p,1)}); place(); playMusic();
+  say('Who goes first?'); speak('Who goes first?');
+  const first=Math.random()<.5?'C':'R'; let p=first;
+  for(let k=0;k<=12;k++){light(p);tone([[p==='C'?520:640,0,.07]]);await wait(90+k*k*2);if(id!==run)return;if(k<12)p=other(p)}
+  say(`${N[first]} goes first!`,first); speak(`${N[first]} goes first!`);
+  await wait(1900); if(id!==run)return; S.turn=first; ask();
+}
+async function ride(p,from,id){ // travel along a rainbow or slide
+  const path=$('l'+from),len=path.getTotalLength(),t=$('t'+p),t0=performance.now(),ms=1100; t.classList.add('free');
+  for(let k=0;k<1;){k=Math.min(1,(performance.now()-t0)/ms);const q=path.getPointAtLength(len*k);put(p,q.x,q.y);await wait(16);if(id!==run)return}
+  t.classList.remove('free');
+}
+async function roll(){
+  if(!live)return; const id=run,p=S.turn,n=1+Math.floor(Math.random()*6),d=$('d'+p); setLive(false);
+  d.classList.add('roll');
+  for(let k=0;k<9;k++){face(p,1+Math.floor(Math.random()*6));tone([[200+k*25,0,.05]],'square');await wait(80);if(id!==run)return}
+  d.classList.remove('roll'); face(p,n); say(`${N[p]} rolled ${n}!`,p); speak(WORD[n]+'!');
+  await wait(800); if(id!==run)return;
+  for(let k=0;k<n&&S.pos[p]<END;k++){S.pos[p]++;place();tone([[440+k*60,0,.12]]);await wait(300);if(id!==run)return}
+  const a=S.pos[p],b=LINKS[a];
+  if(a===END)return finish(p);
+  if(b){const up=b>a; say(up?'A rainbow! Up you go!':'Whoops! Down the slide!',p); speak(up?'A rainbow! Up you go!':'Whoops! Down the slide!');
+    tone((up?[523,587,659,784,880,1047]:[784,698,587,494,392,294]).map((f,i)=>[f,i*.15,.2]));
+    await wait(500); if(id!==run)return; await ride(p,a,id); if(id!==run)return; S.pos[p]=b; place(); await wait(700); if(id!==run)return}
+  const again=STARS.includes(S.pos[p]); if(!again)S.turn=other(p);
+  await wait(350); if(id===run)ask(again);
+}
+function finish(w){
+  const l=other(w); S.wins[w]++; S.turn=null; wins(); light(w); say(`${N[w]} won!`,w); speak(`${N[w]} won! Well played, ${N[l]}!`);
+  $('card').className='card '+w; $('duo').className='duo one'; $('duo').innerHTML=`<svg aria-hidden="true"><use href="#${w}"/></svg>`;
+  $('ttl').textContent=`${N[w]} won!`; $('txt').textContent=`${N[w]} reached the castle first. Well played, both of you!`;
+  $('go').textContent='Play again'; $('over').hidden=false; $('go').focus();
+  tone([[523,0,.18],[523,.18,.12],[659,.32,.16],[784,.48,.16],[1047,.66,.6]]);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd02e','#d81e5b','#1f55d6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),5200)}
+}
+['C','R'].forEach(p=>{face(p,1);$('d'+p).addEventListener('click',roll)});
+addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat&&!e.target.closest('button')){e.preventDefault();roll()}});
+$('go').addEventListener('click',start); $('again').addEventListener('click',e=>{e.currentTarget.blur();start()});
+$('mus').addEventListener('click',()=>{music=!music;$('mus').textContent=music?'Music on':'Music off';$('mus').setAttribute('aria-pressed',music);music?playMusic():stopMusic()});
+document.addEventListener('visibilitychange',()=>document.hidden?(hush(),stopMusic()):S.turn&&playMusic());
+$('snd').addEventListener('click',()=>{sound=!sound;if(!sound)hush();$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+place();
+const boot=d=>{if(!d?.pos)return;S=d;wins();place();if(S.turn){$('over').hidden=true;ask()}};
+const hot=window.claude?.hot; hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Air hockey pong – free kids game | Bro Games</title>
+<meta name="description" content="Two-player air hockey pong on one keyboard, with a smaller paddle option for grown-ups.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/pong.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Air hockey pong – free kids game | Bro Games"><meta property="og:description" content="Two-player air hockey pong on one keyboard, with a smaller paddle option for grown-ups."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/pong.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10304f;--bg:#d6efff;--c:#d81e5b;--r:#1f55d6;--sun:#ffd02e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 24px;color:var(--ink);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;background:var(--bg)}
+h1,h2,.big,.nm{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.C{--p:var(--c)}.R{--p:var(--r)}
+@media (prefers-reduced-motion:reduce){.duo svg,.conf{animation:none!important}.conf{display:none}}
+header,.bar,#rink{width:min(100%,1180px,calc((100vh - 210px)*1.7));min-width:min(100%,620px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+h1{font-size:clamp(24px,3vw,36px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.pl{display:flex;align-items:center;gap:12px;background:var(--p);color:#fff;border-radius:20px;padding:8px 14px}
+.pl.R{flex-direction:row-reverse;text-align:right}
+.pl>svg{width:62px;height:62px;flex:none}.pl .nm{font-size:24px}.pl .big{font-size:48px;margin-inline:auto}
+.keys{display:flex;flex-direction:column;gap:5px}
+.keys button{width:52px;height:40px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-size:19px;box-shadow:0 3px 0 #0005;touch-action:none;user-select:none;-webkit-user-select:none}
+.keys button.down{transform:translateY(3px);box-shadow:none;background:var(--sun)}
+.mid{text-align:center;min-width:90px}.mid .big{font-size:28px}
+#rink{display:block;aspect-ratio:1.7;border-radius:30px;background:#fff;border:6px solid var(--ink)}
+@media(max-width:700px){body{padding-inline:12px}.bar{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:1}.pl,.pl.R{flex-wrap:wrap;justify-content:center;text-align:center}.pl>svg{width:44px;height:44px}.pl .big{font-size:32px}.keys{flex-direction:row}}
+.over{position:fixed;inset:0;background:#10304fd9;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:32px;padding:24px 34px 28px;text-align:center;max-width:600px;width:100%;border:6px solid var(--p,var(--ink))}
+.card h2{font-size:clamp(32px,5vw,50px);color:var(--p,var(--ink))}.card p{margin:10px auto;max-width:44ch}
+.duo{display:flex;justify-content:center;gap:34px}.duo svg{width:110px;height:110px;display:block;margin:auto}
+.duo b{display:block;color:var(--p)}.duo.one svg{width:180px;height:180px;animation:nudge .5s infinite alternate ease-in-out}
+@keyframes nudge{to{transform:translateY(-9px) rotate(4deg)}}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px;align-items:center}
+.opt button{min-height:46px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-size:28px;min-height:64px;padding:8px 38px;border:0;border-radius:20px;background:var(--p,var(--ink));color:#fff}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="face"><circle cx="60" cy="60" r="51"/></clipPath></defs>
+<symbol id="C" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#d81e5b"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZTFlYSIvPjxwYXRoIGQ9Ik0yMiA1OCAxOCAxNCA1MCAzMlpNOTggNThsNC00NC0zMiAxOFoiIGZpbGw9IiNmMjhhMmUiLz48cGF0aCBkPSJNMjcgNDJsLTMtMTggMTUgOVpNOTMgNDJsMy0xOC0xNSA5WiIgZmlsbD0iI2ZmYzdjZiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjcwIiByeD0iNDYiIHJ5PSI0MSIgZmlsbD0iI2YyOGEyZSIvPjxwYXRoIGQ9Ik02MCAzMHYxN000NyAzMmwzIDEzTTczIDMybC0zIDEzIiBzdHJva2U9IiNiOTVhMTAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iODciIHJ4PSIyMyIgcnk9IjE3IiBmaWxsPSIjZmZmM2UwIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI2NiIgcj0iOCIgZmlsbD0iIzJiMTc0NyIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNjYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSI2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik01NCA3OGgxMmwtNiA3WiIgZmlsbD0iI2Q4MWU1YiIvPjxwYXRoIGQ9Ik02MCA4NXEtMSA4LTEwIDZNNjAgODVxMSA4IDEwIDZNMzAgODIgMTAgNzhNMzAgODlsLTE5IDRNOTAgODJsMjAtNE05MCA4OWwxOSA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjE3NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTg2IDMwIDcwIDE5djIyWk04NiAzMGwxNy0xMXYyMloiIGZpbGw9IiNkODFlNWIiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmY3YmE1Ii8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+
+<symbol id="R" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#1f55d6"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2RiZTdmZiIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMxKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKDggNzggMzEpIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzIiIHJ4PSI1IiByeT0iMjAiIGZpbGw9IiNmZmI5Y2IiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMyKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMyIiByeD0iNSIgcnk9IjIwIiBmaWxsPSIjZmZiOWNiIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDc4IDMyKSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iNDEiIHJ5PSIzNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkwIiByPSI4IiBmaWxsPSIjZmZkMGRjIi8+PGNpcmNsZSBjeD0iODkiIGN5PSI5MCIgcj0iOCIgZmlsbD0iI2ZmZDBkYyIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNzYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI3NyIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjMmIxNzQ3Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSI3MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzMiIHI9IjMiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI4NiIgcng9IjUiIHJ5PSI0IiBmaWxsPSIjZmY3YmE1Ii8+PHBhdGggZD0iTTYwIDkwcS0xIDctOSA1TTYwIDkwcTEgNyA5IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTUgOThoMTB2OUg1NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYwIDUwIDQzIDM5djIyWk02MCA1MGwxNy0xMXYyMloiIGZpbGw9IiMxZjU1ZDYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjOGZiMWZmIi8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+</svg>
+<header><h1>Air hockey pong</h1><div class="tools"><button id="mus" aria-pressed="true">Music on</button><button id="snd" aria-pressed="true">Sound on</button><button id="again">New game</button></div></header>
+<div class="bar">
+<section class="pl C" aria-label="Cat"><svg aria-hidden="true"><use href="#C"/></svg><div><div class="nm">Cat</div><div>Games won: <span id="wC">0</span></div></div><div class="big" id="sC">0</div><div class="keys"><button data-k="C-" aria-label="Cat up">W</button><button data-k="C+" aria-label="Cat down">S</button></div></section>
+<div class="mid"><div class="big">First to <span id="goal">5</span></div></div>
+<section class="pl R" aria-label="Bunny"><svg aria-hidden="true"><use href="#R"/></svg><div><div class="nm">Bunny</div><div>Games won: <span id="wR">0</span></div></div><div class="big" id="sR">0</div><div class="keys"><button data-k="R-" aria-label="Bunny up">↑</button><button data-k="R+" aria-label="Bunny down">↓</button></div></section>
+</div>
+<canvas id="rink" role="img" aria-label="Air hockey rink"></canvas>
+
+<div class="over" id="over"><div class="card" id="card"><div class="duo" id="duo"><div class="C"><svg aria-hidden="true"><use href="#C"/></svg><b>Cat: W and S</b></div><div class="R"><svg aria-hidden="true"><use href="#R"/></svg><b>Bunny: ↑ and ↓</b></div></div><h2 id="ttl">Bunny vs Cat</h2><p id="txt">Move your paddle up and down to hit the puck. Get it past the other player's paddle to score a goal. First to 5 goals wins!</p>
+<div class="opt" id="pad"><span>Bunny's paddle:</span><button data-v="1">Same size</button><button data-v=".7" aria-pressed="true">Small</button><button data-v=".45">Tiny</button></div>
+<div class="opt" id="spd"><span>Puck speed:</span><button data-v=".8" aria-pressed="true">Slow</button><button data-v="1">Normal</button><button data-v="1.3">Fast</button></div>
+<button class="go" id="go">Start</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), N={C:'Cat',R:'Bunny'}, other=p=>p==='C'?'R':'C', P=['C','R'];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const W=1000,H=W/1.7, GOAL=5, PAD=150, PW=26, MOVE=560, BR=17, START=380, MAX=820;
+let S={turn:null}, wins={C:0,R:0}, run=0, sound=true, ac, dad=.7, pace=.8;
+
+const tone=(list,type='triangle')=>{ if(!sound)return; try{
+  ac??=new AudioContext(); ac.resume();
+  list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+}catch{} };
+
+// Background music: a cheerful tune made in the browser. Each step is half a beat; numbers are MIDI notes, 0 is a rest.
+const TUNE=[69,0,72,76,0,72,69,0, 71,0,74,77,0,74,71,0, 72,0,76,79,0,76,72,0, 74,77,76,74,72,0,0,0,
+            69,72,76,81,0,79,76,0, 74,77,81,0,79,77,74,0, 72,0,71,0,69,0,71,0, 72,0,76,0,69,0,0,0];
+const BASS=[45,43,48,43,45,41,43,45], STEP=.16;
+let music=true, vol, beat=0, next=0, timer;
+const note=(m,t,len,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+len)};
+const tick=()=>{ if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.6){const b=BASS[beat>>3],s=beat%8;
+    if(TUNE[beat])note(TUNE[beat],next,.34,.5,'triangle');
+    if(s%4===0)note(b+(s?7:0),next,.5,.55,'sine');
+    if(s%4===2){note(b+16-(b===45?1:0),next,.16,.16,'triangle');note(b+19,next,.16,.16,'triangle')}
+    next+=STEP;beat=(beat+1)%TUNE.length}};
+const playMusic=()=>{ if(!music||timer||document.hidden)return; try{
+  ac??=new AudioContext(); ac.resume(); if(!vol){vol=ac.createGain();vol.connect(ac.destination)}
+  vol.gain.cancelScheduledValues(0);vol.gain.value=.08;next=0;tick();timer=setInterval(tick,200)}catch{} };
+const stopMusic=()=>{clearInterval(timer);timer=0;if(vol)vol.gain.value=0};
+
+// Spoken calls, using the computer's own voice. The music goes quieter while it talks.
+let talk;
+const duck=on=>{if(vol&&timer)vol.gain.value=on?.02:.08};
+const hush=()=>{try{speechSynthesis.cancel()}catch{} duck(false)};
+const speak=t=>{ if(!sound||!window.speechSynthesis)return; try{
+  speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(t), v=speechSynthesis.getVoices();
+  const pick=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)); if(pick)u.voice=pick;
+  u.lang=pick?.lang||'en-IN'; u.rate=1; u.pitch=1.2;
+  u.onstart=()=>talk===u&&duck(true); u.onend=u.onerror=()=>talk===u&&duck(false);
+  speechSynthesis.speak(u)}catch{} };
+try{speechSynthesis.getVoices()}catch{}
+
+
+
+const cv=$('rink'), g=cv.getContext('2d'), face={};
+P.forEach(p=>{const im=$(p).querySelector('image');face[p]=new Image();face[p].onload=()=>draw();if(im)face[p].src=im.getAttribute('href')});
+const keys={'C-':0,'C+':0,'R-':0,'R+':0}, MAP={KeyW:'C-',KeyS:'C+',ArrowUp:'R-',ArrowDown:'R+'};
+const X={C:48,R:W-48}, COL={C:'#d81e5b',R:'#1f55d6'};
+let y={C:H/2,R:H/2}, pts={C:0,R:0}, ball=null, mode='idle', label='', trail=[], flashP=null, flashT=0, last=0;
+const len=p=>p==='R'?PAD*dad:PAD;
+
+function draw(){
+  const w=cv.clientWidth*Math.min(devicePixelRatio||1,2); if(Math.abs(cv.width-w)>1){cv.width=w;cv.height=w/1.7}
+  g.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  g.fillStyle='#f4fbff';g.fillRect(0,0,W,H);
+  if(flashT>0){g.globalAlpha=flashT*.25;g.fillStyle=COL[flashP];g.fillRect(flashP==='C'?W/2:0,0,W/2,H);g.globalAlpha=1}
+  g.strokeStyle='#e33b4a';g.lineWidth=6;g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.stroke();
+  g.beginPath();g.arc(W/2,H/2,80,0,7);g.stroke();
+  g.strokeStyle='#5aa9e6';[W*.27,W*.73].forEach(a=>{g.beginPath();g.moveTo(a,0);g.lineTo(a,H);g.stroke()});
+  [['C',0],['R',W]].forEach(([p,a])=>{g.strokeStyle=COL[p];g.lineWidth=6;g.beginPath();g.arc(a,H/2,110,0,7);g.stroke()});
+  trail.forEach((t,i)=>{g.globalAlpha=i/trail.length*.25;g.fillStyle='#10304f';g.beginPath();g.arc(t[0],t[1],BR*(i/trail.length),0,7);g.fill()});g.globalAlpha=1;
+  if(ball){g.fillStyle='#10304f';g.beginPath();g.arc(ball.x,ball.y,BR,0,7);g.fill();g.strokeStyle='#ffd02e';g.lineWidth=4;g.beginPath();g.arc(ball.x,ball.y,BR-6,0,7);g.stroke()}
+  P.forEach(p=>{const h=len(p),x=X[p];
+    g.fillStyle=COL[p];g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.roundRect(x-PW/2,y[p]-h/2,PW,h,13);g.fill();g.stroke();
+    g.save();g.beginPath();g.arc(x,y[p],24,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y[p],21,0,7);g.clip();
+    if(face[p].complete&&face[p].naturalWidth)g.drawImage(face[p],x-21,y[p]-21,42,42);
+    else{g.fillStyle=COL[p];g.fill();g.fillStyle='#fff';g.font='28px "Lilita One","Arial Rounded MT Bold",sans-serif';g.textAlign='center';g.fillText('B',x,y[p]+10)}
+    g.restore()});
+  if(label){g.textAlign='center';g.font='92px "Lilita One","Arial Rounded MT Bold",sans-serif';g.lineWidth=14;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(label,W/2,H/2+30);g.fillStyle='#10304f';g.fillText(label,W/2,H/2+30)}
+}
+const score=()=>P.forEach(p=>$('s'+p).textContent=pts[p]);
+const showWins=()=>P.forEach(p=>$('w'+p).textContent=wins[p]);
+function serve(to){ // puck goes toward the player who just let a goal in
+  const a=(Math.random()*.7-.35), s=START*pace;
+  ball={x:W/2,y:H/2,vx:(to==='C'?-1:1)*s*Math.cos(a),vy:s*Math.sin(a)}; trail=[];
+}
+function hit(p){
+  const off=(ball.y-y[p])/(len(p)/2), a=Math.max(-1,Math.min(1,off))*.9, s=Math.min(MAX*pace,Math.hypot(ball.vx,ball.vy)*1.06);
+  ball.vx=(p==='C'?1:-1)*s*Math.cos(a); ball.vy=s*Math.sin(a); ball.x=X[p]+(p==='C'?1:-1)*(PW/2+BR+1);
+  tone([[p==='C'?660:520,0,.08]]);
+}
+async function goal(p){ // p scored
+  const id=run; ball=null; pts[p]++; score(); flashP=p; flashT=1; mode='pause';
+  tone([[523,0,.12],[659,.1,.12],[784,.2,.25]]);
+  if(pts[p]>=GOAL)return finish(p);
+  label='Goal!'; speak(`Goal! Point to ${N[p]}!`); await wait(1700); if(id!==run)return;
+  label=''; await wait(400); if(id!==run)return; mode='play'; serve(other(p));
+}
+function step(dt){
+  P.forEach(p=>{const h=len(p)/2;y[p]=Math.max(h,Math.min(H-h,y[p]+(keys[p+'+']-keys[p+'-'])*MOVE*dt))});
+  flashT=Math.max(0,flashT-dt*1.5);
+  if(mode!=='play'||!ball)return;
+  const n=Math.ceil(Math.hypot(ball.vx,ball.vy)*dt/8);
+  for(let i=0;i<n&&ball;i++){
+    ball.x+=ball.vx*dt/n; ball.y+=ball.vy*dt/n;
+    if(ball.y<BR){ball.y=BR;ball.vy*=-1;tone([[300,0,.05]])} if(ball.y>H-BR){ball.y=H-BR;ball.vy*=-1;tone([[300,0,.05]])}
+    for(const p of P){const dir=p==='C'?-1:1, face=X[p]-dir*PW/2;
+      if(ball.vx*dir>0&&Math.abs(ball.x-face)<=BR&&Math.abs(ball.y-y[p])<=len(p)/2+BR*.7)hit(p)}
+    if(ball.x<-BR)return goal('R'); if(ball.x>W+BR)return goal('C');
+  }
+  trail.push([ball.x,ball.y]); if(trail.length>10)trail.shift();
+}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;step(dt);draw();requestAnimationFrame(frame)}
+async function start(){
+  const id=++run; mode='ready'; S.turn='on'; pts={C:0,R:0}; y={C:H/2,R:H/2}; ball=null; score(); flashT=0;
+  $('over').hidden=true; document.querySelectorAll('.conf').forEach(e=>e.remove()); document.activeElement?.blur(); playMusic();
+  label='Ready?'; speak('Cat and Bunny, are you ready?'); await wait(2300);
+  for(const [t,w] of [['3','Three!'],['2','Two!'],['1','One!']]){if(id!==run)return;label=t;speak(w);tone([[440,0,.12]]);await wait(900)}
+  if(id!==run)return; label=''; speak('Go!'); tone([[880,0,.3]]); mode='play'; serve(Math.random()<.5?'C':'R');
+}
+function finish(w){
+  const l=other(w); mode='over'; S.turn=null; wins[w]++; showWins(); label=''; speak(`${N[w]} won! Well played, ${N[l]}!`);
+  $('card').className='card '+w; $('duo').className='duo one'; $('duo').innerHTML=`<svg aria-hidden="true"><use href="#${w}"/></svg>`;
+  $('ttl').textContent=`${N[w]} won!`; $('txt').textContent=`${N[w]} ${pts[w]}, ${N[l]} ${pts[l]}. Well played, both of you!`;
+  $('go').textContent='Play again'; $('over').hidden=false;
+  tone([[523,0,.18],[523,.18,.12],[659,.32,.16],[784,.48,.16],[1047,.66,.6]]);
+  for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd02e','#d81e5b','#1f55d6','#fff','#5aa9e6'][i%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),5200)}
+}
+const press=(k,on)=>{keys[k]=on?1:0;document.querySelector(`[data-k="${k}"]`).classList.toggle('down',!!on)};
+addEventListener('keydown',e=>{const k=MAP[e.code];if(k&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();press(k,1)}});
+addEventListener('keyup',e=>{const k=MAP[e.code];if(k)press(k,0)});
+addEventListener('blur',()=>Object.keys(keys).forEach(k=>press(k,0)));
+document.querySelectorAll('[data-k]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(b.dataset.k,1)});['pointerup','pointercancel'].forEach(t=>b.addEventListener(t,()=>press(b.dataset.k,0)))});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+opt('pad',v=>{dad=v;draw()}); opt('spd',v=>pace=v);
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',()=>{run++;mode='idle';ball=null;label='';hush();$('go').textContent='Start';$('card').className='card';$('ttl').textContent='Bunny vs Cat';$('txt').textContent='Choose the settings and press Start.';$('duo').className='duo';$('duo').innerHTML='<div class="C"><svg aria-hidden="true"><use href="#C"/></svg><b>Cat: W and S</b></div><div class="R"><svg aria-hidden="true"><use href="#R"/></svg><b>Bunny: ↑ and ↓</b></div>';$('over').hidden=false});
+$('mus').addEventListener('click',()=>{music=!music;$('mus').textContent=music?'Music on':'Music off';$('mus').setAttribute('aria-pressed',music);music?playMusic():stopMusic()});
+document.addEventListener('visibilitychange',()=>document.hidden?(hush(),stopMusic()):S.turn&&playMusic());
+$('snd').addEventListener('click',()=>{sound=!sound;if(!sound)hush();$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+const boot=d=>{if(d?.wins){wins=d.wins;showWins()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({wins}));hot?.ready?hot.ready(boot):boot(hot?.data);
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>

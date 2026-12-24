@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-game="balloon"><head><meta charset="utf-8">
+<title>Balloon pop – free kids game | Bro Games</title>
+<meta name="description" content="Balloon popping game for kids: pop only the balloons of the colour you hear.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/balloon.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Balloon pop – free kids game | Bro Games"><meta property="og:description" content="Balloon popping game for kids: pop only the balloons of the colour you hear."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/balloon.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1E1B4B;--bg:#e9f7ff;--acc:#2EC4B6;--sun:#FFC93C;--ok:#1aa35b;--no:#e23b3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.big,.f{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 22px 0;width:100%;max-width:1160px;margin:0 auto}
+header h1{font-size:clamp(24px,3vw,36px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pill b{font:600 22px Fredoka,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:12px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.over{position:fixed;inset:0;background:#1E1B4Bd0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:30px;padding:26px 32px 30px;text-align:center;max-width:560px;width:100%;border:6px solid var(--acc)}
+.card h2{font-size:clamp(32px,5vw,48px)}.card p{margin:10px auto 16px;max-width:42ch}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.opt button{min-height:46px;min-width:52px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font:600 28px Fredoka,sans-serif;min-height:64px;padding:8px 40px;border:0;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 0 var(--acc)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.pad{display:grid;grid-template:repeat(2,58px)/repeat(3,58px);gap:6px;justify-content:center}
+.pad button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:26px;box-shadow:0 4px 0 #0004;touch-action:none}
+.pad button:active{transform:translateY(3px);box-shadow:none}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+#sky{display:block;width:100%;aspect-ratio:1.7;max-height:calc(100vh - 150px);border-radius:26px;background:#bfe7ff;border:5px solid var(--ink);cursor:pointer;touch-action:manipulation}
+.chip{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink)}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<header><h1>Balloon pop</h1><div class="stats"><div class="pill">Pop: <span class="chip" id="chip"></span><b id="tname">red</b></div><div class="pill">Score <b id="score">0</b></div><div class="pill">Time <b id="time">60</b></div><div class="pill">Best <b id="best">0</b></div><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><canvas id="sky" role="img" aria-label="Sky full of balloons to pop"></canvas></div>
+<div class="over" id="over"><div class="card"><h2 id="ttl">Balloon pop</h2><p id="txt">Click the balloons of the colour shown at the top. Right colour: 1 point. Wrong colour: lose 1. The colour changes every 15 seconds. You have 60 seconds!</p><button class="go" id="go">Start</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let sound=true,ac;
+const tone=(list,type='triangle')=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch{}};
+const speak=t=>{if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),p=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(p)u.voice=p;u.lang=p?.lang||'en-IN';u.pitch=1.2;speechSynthesis.speak(u)}catch{}};
+try{speechSynthesis.getVoices()}catch{}
+const KEY='bro:best:'+document.documentElement.dataset.game;
+const getBest=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
+const setBest=v=>{if(v<=getBest())return false;try{localStorage.setItem(KEY,v)}catch{}return true};
+const yay=()=>{tone([[523,0,.18],[659,.16,.16],[784,.32,.16],[1047,.5,.5]]);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#FFC93C','#E8505B','#2EC4B6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const sndBtn=$('snd');sndBtn&&sndBtn.addEventListener('click',()=>{sound=!sound;sndBtn.textContent=sound?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',sound);if(!sound)try{speechSynthesis.cancel()}catch{}});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const COL={red:'#e5262b',blue:'#1f6fe0',yellow:'#ffd21f',green:'#2fae3a',pink:'#ff7eb6',purple:'#8a3fd1'},NAMES=Object.keys(COL);
+const cv=$('sky'),g=cv.getContext('2d'),W=1000,H=W/1.7,R=40;
+let items=[],pops=[],target='red',score=0,left=60,mode='idle',gap=0,last=0,swap=15;
+const clouds=[[150,90,1],[520,60,1.3],[840,130,.9]];
+function setTarget(){let n;do n=pick(NAMES);while(n===target);target=n;$('chip').style.background=COL[n];$('tname').textContent=n;speak(`Pop the ${n} balloons!`)}
+function draw(){const w=cv.clientWidth*Math.min(devicePixelRatio||1,2);if(Math.abs(cv.width-w)>1){cv.width=w;cv.height=w/1.7}
+ g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.fillStyle='#bfe7ff';g.fillRect(0,0,W,H);
+ g.fillStyle='#fff';clouds.forEach(([x,y,s])=>{[[0,0,34],[30,-14,40],[64,0,32]].forEach(([a,b,r])=>{g.beginPath();g.arc(x+a*s,y+b*s,r*s,0,7);g.fill()})});
+ g.fillStyle='#7fd16b';g.fillRect(0,H-30,W,30);
+ for(const b of items){g.strokeStyle='#1E1B4B88';g.lineWidth=2;g.beginPath();g.moveTo(b.x,b.y+R);g.quadraticCurveTo(b.x+8,b.y+R+30,b.x,b.y+R+60);g.stroke();
+  g.fillStyle=COL[b.c];g.beginPath();g.ellipse(b.x,b.y,R*.86,R,0,0,7);g.fill();g.beginPath();g.moveTo(b.x-7,b.y+R+8);g.lineTo(b.x+7,b.y+R+8);g.lineTo(b.x,b.y+R-2);g.fill();
+  g.fillStyle='#ffffff77';g.beginPath();g.ellipse(b.x-12,b.y-14,7,12,-.4,0,7);g.fill()}
+ g.textAlign='center';g.font='600 40px Fredoka,sans-serif';for(const p of pops){g.globalAlpha=p.t;g.fillStyle=p.n>0?'#1aa35b':'#e23b3b';g.fillText(p.n>0?'+1':'−1',p.x,p.y-(1-p.t)*50)}g.globalAlpha=1}
+function step(dt){left=Math.max(0,left-dt);$('time').textContent=Math.ceil(left);swap-=dt;if(swap<=0){swap=15;setTarget()}
+ gap-=dt;if(gap<=0){gap=.55;const c=Math.random()<.4?target:pick(NAMES);items.push({x:R+Math.random()*(W-2*R),y:H+R,c,v:90+Math.random()*60+(60-left)*1.2})}
+ items.forEach(b=>b.y-=b.v*dt);items=items.filter(b=>b.y>-R-70);pops=pops.filter(p=>(p.t-=dt*1.5)>0);if(!left)finish()}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(mode==='play')step(dt);draw();requestAnimationFrame(frame)}
+cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*W/r.width;
+ for(let i=items.length-1;i>=0;i--){const b=items[i];if(Math.hypot(b.x-x,b.y-y)<R+8){items.splice(i,1);const ok=b.c===target;score=Math.max(0,score+(ok?1:-1));$('score').textContent=score;pops.push({x:b.x,y:b.y,n:ok?1:-1,t:1});tone(ok?[[700+rnd(300),0,.1]]:[[220,0,.2]],ok?'triangle':'sine');break}}});
+function start(){score=0;left=60;swap=15;items=[];pops=[];$('score').textContent=0;$('over').hidden=true;target='';setTarget();mode='play'}
+function finish(){mode='over';const nb=setBest(score);$('best').textContent=getBest();$('ttl').textContent=nb?'New best score!':"Time's up!";$('txt').textContent=`You popped ${score} point${score===1?'':'s'}. Best score: ${getBest()}.`;$('go').textContent='Play again';$('over').hidden=false;speak(nb?`New best score! ${score} points!`:`Time's up! You got ${score} points.`);if(nb)yay()}
+$('go').addEventListener('click',start);$('best').textContent=getBest();requestAnimationFrame(frame);
+}
+</script>
+</body></html>

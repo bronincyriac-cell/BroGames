@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-game="paint"><head><meta charset="utf-8">
+<title>Colour by number – free kids game | Bro Games</title>
+<meta name="description" content="Colour by number for kids: pick a colour and fill each numbered space.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/paint.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Colour by number – free kids game | Bro Games"><meta property="og:description" content="Colour by number for kids: pick a colour and fill each numbered space."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/paint.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1E1B4B;--bg:#fff4e6;--acc:#ff8a1f;--sun:#FFC93C;--ok:#1aa35b;--no:#e23b3b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.big,.f{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 22px 0;width:100%;max-width:1160px;margin:0 auto}
+header h1{font-size:clamp(24px,3vw,36px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pill b{font:600 22px Fredoka,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:12px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.over{position:fixed;inset:0;background:#1E1B4Bd0;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:30px;padding:26px 32px 30px;text-align:center;max-width:560px;width:100%;border:6px solid var(--acc)}
+.card h2{font-size:clamp(32px,5vw,48px)}.card p{margin:10px auto 16px;max-width:42ch}
+.opt{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.opt button{min-height:46px;min-width:52px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font:600 28px Fredoka,sans-serif;min-height:64px;padding:8px 40px;border:0;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 0 var(--acc)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.pad{display:grid;grid-template:repeat(2,58px)/repeat(3,58px);gap:6px;justify-content:center}
+.pad button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:26px;box-shadow:0 4px 0 #0004;touch-action:none}
+.pad button:active{transform:translateY(3px);box-shadow:none}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+.area{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:start}
+#art{width:100%;display:block;background:#fff;border:5px solid var(--ink);border-radius:18px}
+#art .r{fill:#fff;stroke:#1E1B4B;stroke-width:2.5;cursor:pointer;transition:fill .25s}#art .r.wrong{fill:#ffd6d6}
+#art text{font:600 17px Fredoka,sans-serif;fill:#1E1B4B;pointer-events:none;text-anchor:middle}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pal button{height:64px;border:4px solid var(--ink);border-radius:16px;font:700 26px Fredoka,sans-serif;color:#1E1B4B;text-shadow:0 0 4px #fff}
+.pal button[aria-pressed=true]{outline:5px solid var(--ink);outline-offset:3px;transform:scale(1.06)}
+.msg{font:600 22px Fredoka,sans-serif;margin:0;text-align:center}
+@media(max-width:700px){.area{grid-template-columns:1fr}.pal{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<header><h1>Colour by number</h1><div class="stats"><div class="pill">Left <b id="left">0</b></div><div class="pill">Pictures done <b id="best">0</b></div><button class="pill" id="snd" aria-pressed="true">Sound on</button></div></header>
+<div class="wrap"><p class="msg" id="msg">Pick a colour, then tap every space with its number</p><div class="area"><svg id="art" viewBox="0 0 400 300" role="img" aria-label="Picture to colour"></svg><div class="pal" id="pal"></div></div></div>
+<div class="over" id="over"><div class="card"><h2 id="ttl">Colour by number</h2><p id="txt">Each space has a number. Pick the colour with that number and tap the space to fill it in.</p><div class="opt" id="pick"><button data-v="House" aria-pressed="true">House</button><button data-v="Fish">Fish</button><button data-v="Balloons">Balloons</button></div><button class="go" id="go">Start</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let sound=true,ac;
+const tone=(list,type='triangle')=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch{}};
+const speak=t=>{if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),p=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(p)u.voice=p;u.lang=p?.lang||'en-IN';u.pitch=1.2;speechSynthesis.speak(u)}catch{}};
+try{speechSynthesis.getVoices()}catch{}
+const KEY='bro:best:'+document.documentElement.dataset.game;
+const getBest=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
+const setBest=v=>{if(v<=getBest())return false;try{localStorage.setItem(KEY,v)}catch{}return true};
+const yay=()=>{tone([[523,0,.18],[659,.16,.16],[784,.32,.16],[1047,.5,.5]]);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#FFC93C','#E8505B','#2EC4B6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const sndBtn=$('snd');sndBtn&&sndBtn.addEventListener('click',()=>{sound=!sound;sndBtn.textContent=sound?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',sound);if(!sound)try{speechSynthesis.cancel()}catch{}});
+const opt=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const PAL=["", "#6cc7ff", "#ffd21f", "#2fae3a", "#e5262b", "#ff8a1f", "#8a4b1f", "#ff7eb6", "#8a3fd1"],P={"House": [[1, "<rect x=\"0\" y=\"0\" width=\"400\" height=\"210\"/>", 40, 40], [2, "<circle cx=\"330\" cy=\"60\" r=\"32\"/>", 330, 66], [3, "<rect x=\"0\" y=\"210\" width=\"400\" height=\"90\"/>", 60, 265], [5, "<rect x=\"110\" y=\"140\" width=\"150\" height=\"110\"/>", 245, 240], [4, "<path d=\"M95 140 185 75 275 140Z\"/>", 185, 125], [6, "<rect x=\"165\" y=\"190\" width=\"40\" height=\"60\"/>", 185, 226], [1, "<rect x=\"125\" y=\"160\" width=\"30\" height=\"30\"/>", 140, 181], [1, "<rect x=\"215\" y=\"160\" width=\"30\" height=\"30\"/>", 230, 181], [6, "<rect x=\"310\" y=\"185\" width=\"16\" height=\"60\"/>", 318, 232], [3, "<circle cx=\"318\" cy=\"165\" r=\"34\"/>", 318, 170]], "Fish": [[1, "<rect x=\"0\" y=\"0\" width=\"400\" height=\"300\"/>", 40, 40], [2, "<path d=\"M0 250Q200 225 400 250V300H0Z\"/>", 60, 282], [3, "<path d=\"M60 250q-20-50 0-90t0-70l12 0q-20 40 0 70t0 90Z\"/>", 62, 200], [3, "<path d=\"M340 250q20-40 0-80t0-60h12q-20 30 0 60t0 80Z\"/>", 348, 200], [5, "<ellipse cx=\"190\" cy=\"140\" rx=\"90\" ry=\"55\"/>", 210, 150], [4, "<path d=\"M270 140 330 95V185Z\"/>", 310, 145], [8, "<path d=\"M170 88q30-30 60 0Z\"/>", 200, 82], [7, "<path d=\"m300 255 8 16 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2Z\"/>", 300, 280]], "Balloons": [[1, "<rect x=\"0\" y=\"0\" width=\"400\" height=\"300\"/>", 30, 30], [3, "<path d=\"M0 250Q200 220 400 250V300H0Z\"/>", 60, 285], [4, "<ellipse cx=\"120\" cy=\"110\" rx=\"45\" ry=\"55\"/>", 120, 116], [8, "<ellipse cx=\"200\" cy=\"85\" rx=\"45\" ry=\"55\"/>", 200, 91], [7, "<ellipse cx=\"280\" cy=\"115\" rx=\"45\" ry=\"55\"/>", 280, 121], [2, "<ellipse cx=\"200\" cy=\"190\" rx=\"38\" ry=\"46\"/>", 200, 196], [5, "<circle cx=\"345\" cy=\"45\" r=\"25\"/>", 345, 51]]},EXTRA={"Fish": "<circle cx=\"140\" cy=\"128\" r=\"8\" fill=\"#1E1B4B\" pointer-events=\"none\"/>", "Balloons": "<path d=\"M120 165q-10 40 60 90M200 140q-10 50-10 115M280 170q10 40-70 85M200 236v19\" stroke=\"#1E1B4B\" stroke-width=\"2.5\" fill=\"none\" pointer-events=\"none\"/>"};let pic='House',cur=1,left=0;opt('pick',v=>pic=v);
+const CN=['','blue','yellow','green','red','orange','brown','pink','purple'];
+function build(){const regs=P[pic],used=[...new Set(regs.map(r=>r[0]))].sort();left=regs.length;$('left').textContent=left;
+ $('art').innerHTML=regs.map(([n,s],i)=>s.replace(/^<(\w+)/,`<$1 class="r" data-n="${n}" data-i="${i}"`)).join('')+(EXTRA[pic]||'')+regs.map(([n,,x,y],i)=>`<text id="t${i}" x="${x}" y="${y}">${n}</text>`).join('');
+ $('pal').innerHTML=used.map(n=>`<button data-n="${n}" style="background:${PAL[n]}" aria-label="Colour ${n}, ${CN[n]}">${n}</button>`).join('');setCol(used[0])}
+function setCol(n){cur=n;$('pal').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));speak(`Number ${n}, ${CN[n]}`)}
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCol(+b.dataset.n)});
+$('art').addEventListener('click',e=>{const r=e.target.closest('.r');if(!r||r.dataset.done)return;
+ if(+r.dataset.n===cur){r.style.fill=PAL[cur];r.dataset.done=1;$('t'+r.dataset.i).style.display='none';left--;$('left').textContent=left;tone([[500+rnd(300),0,.08]]);
+  if(!left){const n=getBest()+1;setBest(n);$('best').textContent=n;$('msg').textContent='Beautiful! You finished the picture!';speak('Beautiful! You finished it!');yay();setTimeout(()=>{$('ttl').textContent='Beautiful!';$('txt').textContent=`Pictures finished: ${n}. Colour another one!`;$('go').textContent='Colour another';$('over').hidden=false},2200)}}
+ else{r.classList.add('wrong');setTimeout(()=>r.classList.remove('wrong'),400);tone([[220,0,.15]],'sine');$('msg').textContent=`That space is number ${r.dataset.n}. Pick colour ${r.dataset.n}!`}});
+$('go').addEventListener('click',()=>{$('over').hidden=true;$('msg').textContent='Pick a colour, then tap every space with its number';build()});
+$('best').textContent=getBest();build();
+}
+</script>
+</body></html>

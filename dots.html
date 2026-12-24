@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dots and boxes – free kids game | Bro Games</title>
+<meta name="description" content="Classic dots and boxes for two players, with a helper mode for younger kids.">
+<link rel="canonical" href="https://bronincyriac-cell.github.io/BroGames/games/dots.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Games"><meta property="og:title" content="Dots and boxes – free kids game | Bro Games"><meta property="og:description" content="Classic dots and boxes for two players, with a helper mode for younger kids."><meta property="og:url" content="https://bronincyriac-cell.github.io/BroGames/games/dots.html">
+<meta name="twitter:card" content="summary">
+<script data-goatcounter="https://brogames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2a44;--bg:#ffe7ef;--paper:#fff;--c:#d81e5b;--r:#1f55d6;--sun:#ffd02e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:800 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;background:var(--bg) radial-gradient(#f7c5d6 2px,#0000 2.5px) 0 0/28px 28px}
+h1,h2,.big,.say,.nm{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.ln:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.C{--p:var(--c)}.R{--p:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav style="background:#1E1B4B;padding:8px 16px;font:600 18px Fredoka,Arial,sans-serif"><a href="../index.html" style="color:#FFC93C;text-decoration:none">← Bro Games: all games</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="face"><circle cx="60" cy="60" r="51"/></clipPath></defs>
+<symbol id="C" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#d81e5b"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZTFlYSIvPjxwYXRoIGQ9Ik0yMiA1OCAxOCAxNCA1MCAzMlpNOTggNThsNC00NC0zMiAxOFoiIGZpbGw9IiNmMjhhMmUiLz48cGF0aCBkPSJNMjcgNDJsLTMtMTggMTUgOVpNOTMgNDJsMy0xOC0xNSA5WiIgZmlsbD0iI2ZmYzdjZiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjcwIiByeD0iNDYiIHJ5PSI0MSIgZmlsbD0iI2YyOGEyZSIvPjxwYXRoIGQ9Ik02MCAzMHYxN000NyAzMmwzIDEzTTczIDMybC0zIDEzIiBzdHJva2U9IiNiOTVhMTAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iODciIHJ4PSIyMyIgcnk9IjE3IiBmaWxsPSIjZmZmM2UwIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI2NiIgcj0iOCIgZmlsbD0iIzJiMTc0NyIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNjYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSI2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik01NCA3OGgxMmwtNiA3WiIgZmlsbD0iI2Q4MWU1YiIvPjxwYXRoIGQ9Ik02MCA4NXEtMSA4LTEwIDZNNjAgODVxMSA4IDEwIDZNMzAgODIgMTAgNzhNMzAgODlsLTE5IDRNOTAgODJsMjAtNE05MCA4OWwxOSA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjE3NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTg2IDMwIDcwIDE5djIyWk04NiAzMGwxNy0xMXYyMloiIGZpbGw9IiNkODFlNWIiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmY3YmE1Ii8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+
+<symbol id="R" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#fff"/><circle cx="60" cy="60" r="56" fill="#1f55d6"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2RiZTdmZiIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMxKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMxIiByeD0iMTIiIHJ5PSIzMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiIHRyYW5zZm9ybT0icm90YXRlKDggNzggMzEpIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzIiIHJ4PSI1IiByeT0iMjAiIGZpbGw9IiNmZmI5Y2IiIHRyYW5zZm9ybT0icm90YXRlKC04IDQyIDMyKSIvPjxlbGxpcHNlIGN4PSI3OCIgY3k9IjMyIiByeD0iNSIgcnk9IjIwIiBmaWxsPSIjZmZiOWNiIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDc4IDMyKSIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iNDEiIHJ5PSIzNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzljZmU4IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkwIiByPSI4IiBmaWxsPSIjZmZkMGRjIi8+PGNpcmNsZSBjeD0iODkiIGN5PSI5MCIgcj0iOCIgZmlsbD0iI2ZmZDBkYyIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNzYiIHI9IjgiIGZpbGw9IiMyYjE3NDciLz48Y2lyY2xlIGN4PSI3NyIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjMmIxNzQ3Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSI3MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzMiIHI9IjMiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI4NiIgcng9IjUiIHJ5PSI0IiBmaWxsPSIjZmY3YmE1Ii8+PHBhdGggZD0iTTYwIDkwcS0xIDctOSA1TTYwIDkwcTEgNyA5IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTUgOThoMTB2OUg1NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJiMTc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYwIDUwIDQzIDM5djIyWk02MCA1MGwxNy0xMXYyMloiIGZpbGw9IiMxZjU1ZDYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjOGZiMWZmIi8+PC9zdmc+" x="8" y="8" width="104" height="104" clip-path="url(#face)"/></symbol>
+</svg>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 24px 0;width:100%;max-width:1240px;margin:auto auto 0}
+h1{font-size:clamp(24px,3vw,38px)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.tools button[aria-pressed=true].hl{background:var(--sun)}
+main{width:100%;max-width:1240px;margin:0 auto auto;padding:10px 24px 18px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,200px);gap:22px;align-items:center}
+.pl{background:#fff;border:4px solid var(--p);border-radius:26px;padding:14px;text-align:center;transition:.3s}
+.pl>svg{width:min(100%,130px);aspect-ratio:1;display:block;margin:auto}
+.pl .nm{font-size:30px;color:var(--p)}.pl .big{font-size:72px}
+.pl.on{background:var(--p);color:#fff;box-shadow:0 10px 0 var(--ink);transform:scale(1.05)}.pl.on .nm{color:#fff}
+.pl.on>svg{animation:hop .7s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-8px)}}
+.mid{display:grid;gap:12px;justify-items:center}
+.say{text-align:center;background:var(--p,var(--ink));color:#fff;font-size:clamp(20px,2.3vw,30px);padding:12px 28px;border-radius:99px;transition:background .2s}
+#board{width:100%;max-width:620px;max-height:calc(100vh - 200px);background:var(--paper);border:4px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink);display:block}
+.ln{cursor:pointer;outline:none}.ln .hit{fill:#0000}.ln .vis{fill:#e4e8f0;transition:fill .15s}
+.ln:hover .vis,.ln:focus-visible .vis{fill:var(--p)}.ln.tip .vis{fill:var(--sun);animation:tip .6s infinite alternate}
+@keyframes tip{to{opacity:.35}}
+.ln.done{cursor:default}.ln.done .vis{fill:var(--o)}.ln.new .vis{animation:pop .4s}
+@keyframes pop{from{transform:scale(1.25);transform-box:fill-box;transform-origin:center}}
+.box{transition:opacity .3s}.box use{animation:grow .35s cubic-bezier(.3,1.6,.5,1)}@keyframes grow{from{transform:scale(.2);transform-box:fill-box;transform-origin:center}}
+.dot{fill:var(--ink)}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;padding-inline:14px;gap:14px}.mid{grid-column:1/-1;grid-row:2}#board{max-height:none}.pl{display:flex;align-items:center;justify-content:center;gap:10px}.pl>svg{width:64px;margin:0}.pl .nm{font-size:22px}.pl .big{font-size:40px}.pl.on{transform:none}header{padding-inline:14px}}
+</style>
+<header><h1>Dots and boxes</h1><div class="tools"><button id="help" class="hl" aria-pressed="false">Help Cat: off</button><button id="mus" aria-pressed="true">Music on</button><button id="snd" aria-pressed="true">Sound on</button><button id="again">New game</button></div></header>
+<main>
+<section class="pl C" id="pC" aria-label="Cat"><svg aria-hidden="true"><use href="#C"/></svg><div><div class="nm">Cat</div><div class="big" id="sC">0</div><div>Games won: <span id="wC">0</span></div></div></section>
+<div class="mid"><div class="say" id="say" role="status">Join the dots, close the boxes!</div><svg id="board" aria-label="Dots and boxes board"></svg></div>
+<section class="pl R" id="pR" aria-label="Bunny"><svg aria-hidden="true"><use href="#R"/></svg><div><div class="nm">Bunny</div><div class="big" id="sR">0</div><div>Games won: <span id="wR">0</span></div></div></section>
+</main>
+
+<style>
+.over{position:fixed;inset:0;background:#1d2a44d9;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.card{background:#fff;border-radius:32px;padding:24px 34px 28px;text-align:center;max-width:560px;width:100%;border:6px solid var(--p,var(--sun))}
+.card h2{font-size:clamp(32px,5vw,50px);color:var(--p,var(--ink))}.card p{margin:10px auto;max-width:42ch}
+.duo{display:flex;justify-content:center;gap:16px}.duo svg{width:120px;height:120px}.duo.one svg{width:180px;height:180px;animation:hop .5s infinite alternate ease-in-out}
+.size{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.size button{min-height:48px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.size button[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-size:28px;min-height:64px;padding:8px 38px;border:0;border-radius:20px;background:var(--p,var(--c));color:#fff;box-shadow:0 7px 0 var(--ink)}
+.conf{position:fixed;top:-24px;width:13px;height:20px;z-index:21;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+</style>
+<div class="over" id="over"><div class="card" id="card"><div class="duo" id="duo"><svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg></div><h2 id="ttl">Bunny vs Cat</h2><p id="txt">Take turns to draw a line between two dots. If your line closes a box, the box is yours and you go again. Whoever has the most boxes at the end wins!</p><div class="size" id="size"><button data-n="3">Small</button><button data-n="4" aria-pressed="true">Medium</button><button data-n="5">Big</button></div><button class="go" id="go">Start</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), N={C:'Cat',R:'Bunny'}, COL={C:'#d81e5b',R:'#1f55d6'}, other=p=>p==='C'?'R':'C';
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), G=100;
+let S={turn:null,n:4,lines:{},boxes:{},wins:{C:0,R:0}}, size=4, help=false, busy=false, run=0, sound=true, ac;
+
+const tone=(list,type='triangle')=>{ if(!sound)return; try{
+  ac??=new AudioContext(); ac.resume();
+  list.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+}catch{} };
+
+// Background music: a cheerful tune made in the browser. Each step is half a beat; numbers are MIDI notes, 0 is a rest.
+const TUNE=[72,0,74,76,0,72,67,0, 69,0,72,0,67,0,0,0, 65,0,69,72,0,69,65,0, 67,0,71,74,72,0,0,0,
+            67,67,72,0,74,76,79,0, 81,0,79,76,72,0,0,0, 77,0,76,74,71,0,74,0, 72,0,67,0,72,0,0,0];
+const BASS=[48,45,41,43,48,45,43,48], STEP=.21;
+let music=true, vol, beat=0, next=0, timer;
+const note=(m,t,len,v,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+len)};
+const tick=()=>{ if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.6){const b=BASS[beat>>3],s=beat%8;
+    if(TUNE[beat])note(TUNE[beat],next,.34,.5,'triangle');
+    if(s%4===0)note(b+(s?7:0),next,.5,.55,'sine');
+    if(s%4===2){note(b+16-(b===45?1:0),next,.16,.16,'triangle');note(b+19,next,.16,.16,'triangle')}
+    next+=STEP;beat=(beat+1)%TUNE.length}};
+const playMusic=()=>{ if(!music||timer||document.hidden)return; try{
+  ac??=new AudioContext(); ac.resume(); if(!vol){vol=ac.createGain();vol.connect(ac.destination)}
+  vol.gain.cancelScheduledValues(0);vol.gain.value=.11;next=0;tick();timer=setInterval(tick,200)}catch{} };
+const stopMusic=()=>{clearInterval(timer);timer=0;if(vol)vol.gain.value=0};
+
+// Spoken calls, using the computer's own voice. The music goes quieter while it talks.
+let talk;
+const duck=on=>{if(vol&&timer)vol.gain.value=on?.03:.11};
+const hush=()=>{try{speechSynthesis.cancel()}catch{} duck(false)};
+const speak=t=>{ if(!sound||!window.speechSynthesis)return; try{
+  speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(t), v=speechSynthesis.getVoices();
+  const pick=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)); if(pick)u.voice=pick;
+  u.lang=pick?.lang||'en-IN'; u.rate=1; u.pitch=1.2;
+  u.onstart=()=>talk===u&&duck(true); u.onend=u.onerror=()=>talk===u&&duck(false);
+  speechSynthesis.speak(u)}catch{} };
+try{speechSynthesis.getVoices()}catch{}
+
+
+
+// Lines are named h-r-c (horizontal, from dot r,c to r,c+1) and v-r-c (vertical, from dot r,c to r+1,c)
+const sides=(r,c)=>[`h-${r}-${c}`,`h-${r+1}-${c}`,`v-${r}-${c}`,`v-${r}-${c+1}`];
+const touching=k=>{const[t,r,c]=k.split('-'),R=+r,C=+c;return t==='h'?[[R-1,C],[R,C]]:[[R,C-1],[R,C]]};
+const inside=([r,c])=>r>=0&&c>=0&&r<S.n&&c<S.n;
+const say=(t,p)=>{$('say').textContent=t;$('say').className='say '+(p||'')};
+const light=p=>['C','R'].forEach(k=>$('p'+k).classList.toggle('on',k===p));
+const score=p=>Object.values(S.boxes).filter(o=>o===p).length;
+const show=()=>['C','R'].forEach(p=>{$('s'+p).textContent=score(p);$('w'+p).textContent=S.wins[p]});
+
+function build(){
+  const n=S.n,b=$('board'),L=[];
+  b.setAttribute('viewBox',`-40 -40 ${n*G+80} ${n*G+80}`);
+  for(let r=0;r<=n;r++)for(let c=0;c<=n;c++){if(c<n)L.push(['h',r,c]);if(r<n)L.push(['v',r,c])}
+  b.innerHTML=`<g id="boxes"></g>`+L.map(([t,r,c])=>{const x=c*G,y=r*G,h=t==='h';
+    return`<g class="ln" id="${t}-${r}-${c}" tabindex="0" role="button" aria-label="${h?'Line across':'Line down'} at row ${r+1}, column ${c+1}">`+
+      `<rect class="hit" x="${h?x+10:x-22}" y="${h?y-22:y+10}" width="${h?G-20:44}" height="${h?44:G-20}"/>`+
+      `<rect class="vis" x="${h?x+8:x-6}" y="${h?y-6:y+8}" width="${h?G-16:12}" height="${h?12:G-16}" rx="6"/></g>`}).join('')+
+    Array.from({length:(n+1)**2},(_,i)=>`<circle class="dot" cx="${i%(n+1)*G}" cy="${(i/(n+1)|0)*G}" r="10"/>`).join('');
+  for(const k in S.lines)mark(k,false); for(const k in S.boxes)fill(k,false);
+}
+function mark(k,fresh){const e=$(k);e.classList.add('done');e.style.setProperty('--o',COL[S.lines[k]]);e.setAttribute('aria-disabled','true');
+  if(fresh){document.querySelectorAll('.ln.new').forEach(x=>x.classList.remove('new'));e.classList.add('new')}}
+function fill(k){const[r,c]=k.split('-').map(Number),p=S.boxes[k];
+  $('boxes').insertAdjacentHTML('beforeend',`<g class="box"><rect x="${c*G+6}" y="${r*G+6}" width="${G-12}" height="${G-12}" rx="10" fill="${COL[p]}" opacity=".18"/><use href="#${p}" x="${c*G+18}" y="${r*G+18}" width="${G-36}" height="${G-36}"/></g>`)}
+function tips(){ // with help on, show Cat every line that would close a box
+  document.querySelectorAll('.ln.tip').forEach(e=>e.classList.remove('tip'));
+  if(!help||S.turn!=='C'||busy)return;
+  for(let r=0;r<S.n;r++)for(let c=0;c<S.n;c++){const s=sides(r,c).filter(k=>!S.lines[k]);if(s.length===1)$(s[0]).classList.add('tip')}
+}
+function ask(again){
+  light(S.turn); $('board').style.setProperty('--p',COL[S.turn]);
+  say(again?`A box! ${N[S.turn]}, go again!`:`${N[S.turn]}'s turn!`,S.turn);
+  speak(again?`${N[S.turn]} got a box! Go again!`:`${N[S.turn]}'s turn!`); busy=false; tips();
+}
+async function start(){
+  const id=++run; S={turn:null,n:size,lines:{},boxes:{},wins:S.wins}; busy=true;
+  $('over').hidden=true; document.querySelectorAll('.conf').forEach(e=>e.remove());
+  build(); show(); light(null); playMusic(); say('Who goes first?'); speak('Who goes first?');
+  const first=Math.random()<.5?'C':'R'; let p=first;
+  for(let k=0;k<=12;k++){light(p);tone([[p==='C'?520:640,0,.07]]);await wait(90+k*k*2);if(id!==run)return;if(k<12)p=other(p)}
+  say(`${N[first]} goes first!`,first); speak(`${N[first]} goes first!`);
+  await wait(1700); if(id!==run)return; S.turn=first; ask();
+}
+function draw(k){
+  if(busy||!S.turn||S.lines[k])return; const p=S.turn; S.lines[k]=p; mark(k,true);
+  const won=touching(k).filter(inside).filter(([r,c])=>sides(r,c).every(x=>S.lines[x]));
+  won.forEach(([r,c])=>{S.boxes[`${r}-${c}`]=p;fill(`${r}-${c}`)}); show();
+  if(Object.keys(S.boxes).length===S.n*S.n)return finish();
+  if(won.length){tone([[523,0,.12],[659,.1,.12],[784,.2,.25]]);ask(true)}
+  else{tone([[p==='C'?440:330,0,.1]]);S.turn=other(p);ask()}
+}
+function finish(){
+  const a=score('C'),b=score('R'),w=a>b?'C':b>a?'R':null; busy=true; S.turn=null; tips();
+  $('go').textContent='Play again'; $('over').hidden=false;
+  if(!w){light(null);say("It's a tie!");speak("It's a tie! Well played, both of you!");$('card').className='card';$('duo').className='duo';
+    $('duo').innerHTML='<svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg>';
+    $('ttl').textContent="It's a tie!";$('txt').textContent=`${a} boxes each. Play again to find the champion!`;tone([[523,0,.2],[659,.2,.3]]);return}
+  const l=other(w); S.wins[w]++; show(); light(w); say(`${N[w]} won!`,w); speak(`${N[w]} won! Well played, ${N[l]}!`);
+  $('card').className='card '+w; $('duo').className='duo one'; $('duo').innerHTML=`<svg aria-hidden="true"><use href="#${w}"/></svg>`;
+  $('ttl').textContent=`${N[w]} won!`; $('txt').textContent=`${N[w]} ${score(w)} boxes, ${N[l]} ${score(l)}. Well played, both of you!`;
+  tone([[523,0,.18],[523,.18,.12],[659,.32,.16],[784,.48,.16],[1047,.66,.6]]);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd02e','#d81e5b','#1f55d6','#fff','#7b3fc9'][i%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),5200)}
+}
+$('board').addEventListener('click',e=>{const l=e.target.closest('.ln');if(l)draw(l.id)});
+$('board').addEventListener('keydown',e=>{const l=e.target.closest('.ln');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();draw(l.id)}});
+$('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.dataset.n;$('size').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('help').addEventListener('click',()=>{help=!help;$('help').textContent='Help Cat: '+(help?'on':'off');$('help').setAttribute('aria-pressed',help);tips()});
+$('go').addEventListener('click',start); $('again').addEventListener('click',()=>{$('over').hidden=false;$('go').textContent='Start';$('ttl').textContent='Bunny vs Cat';$('card').className='card';$('duo').className='duo';$('duo').innerHTML='<svg aria-hidden="true"><use href="#C"/></svg><svg aria-hidden="true"><use href="#R"/></svg>';$('txt').textContent='Choose a board size and press Start.'});
+$('mus').addEventListener('click',()=>{music=!music;$('mus').textContent=music?'Music on':'Music off';$('mus').setAttribute('aria-pressed',music);music?playMusic():stopMusic()});
+document.addEventListener('visibilitychange',()=>document.hidden?(hush(),stopMusic()):S.turn&&playMusic());
+$('snd').addEventListener('click',()=>{sound=!sound;if(!sound)hush();$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+build(); show();
+const boot=d=>{if(!d?.lines)return;S=d;build();show();if(S.turn){$('over').hidden=true;ask()}};
+const hot=window.claude?.hot; hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
